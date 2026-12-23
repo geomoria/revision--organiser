@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths revision organiser</title>
+<meta name="claude:search" content="A revision planner for secondary maths students on GCSE, Cambridge IGCSE, A Level and IB courses. Students pick their course, add mock, final and topic test dates, rate their confidence in each syllabus topic on a 1 to 5 scale, and get a day-by-day revision timetable that fits the time they have. It looks like a squared maths exercise book with a coloured map of the syllabus.">
+<meta name="theme-color" content="#2f4bff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Revision">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: upbeat, encouraging study companion for 14–18 year olds; plain words, never preachy.
+   IDEA: a bright student planner app, the kind with stickers and coloured tabs, made calm enough to use every day.
+   PICTURE: the countdown hero on a solid electric-blue field with sun and coral shapes, then today's sessions as coloured cards.
+   COLOUR and TYPE: electric blue lead, sunny yellow and coral accents, mint for done; ratings on a checked red-grey-blue scale. Plus Jakarta Sans.
+   LAYOUT: one column up to 820px, floating pill tab bar at the bottom on phones and at the top on wide screens. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5ff,#0d1020);--ink:light-dark(#141833,#eef0ff);--mute:light-dark(#5a6080,#a3a9c9);
+--card:light-dark(#ffffff,#171b33);--line:light-dark(#e2e6f5,#272c4b);--soft:light-dark(#eef1ff,#1f2442);
+--brand:light-dark(#2f4bff,#6e86ff);--brand2:light-dark(#1f35d9,#8fa2ff);--onbrand:#fff;
+--sun:#ffc83d;--coral:light-dark(#ff6a4d,#ff8466);--mint:light-dark(#12b886,#3ddbab);--violet:light-dark(#7c4dff,#a585ff);
+--pen:var(--coral);--blue:var(--brand);--grid:var(--soft);
+--shadow:0 1px 2px light-dark(#1418330d,#0006),0 10px 30px light-dark(#2f4bff12,#0005);
+--c0:light-dark(#eef0f7,#242944);--c1:light-dark(#a8202a,#ff5a5f);--c2:light-dark(#ee8b7f,#f7a79d);--c3:light-dark(#d6d6d6,#6b6b6b);--c4:light-dark(#6aa2ec,#86b4f2);--c5:light-dark(#1a4aa6,#3f7ff0);
+--ntc:light-dark(#9aa0ad,#5d6375);--t1:#fff;--t2:#111;--t3:#111;--t4:#111;--t5:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:104px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .4em;font-weight:800;letter-spacing:-.01em}
+h1{font-size:clamp(30px,7vw,44px)}h2{font-size:22px;margin-top:1.4em}h3{font-size:17px}
+a{color:var(--brand)}
+main{max-width:820px;margin:0 auto;padding:20px 16px}
+.card{background:var(--card);border:0;border-radius:22px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}
+.mute{color:var(--mute)}.small{font-size:14px}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:46px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:8px 18px;cursor:pointer;font-weight:700;transition:transform .12s,background .2s}
+button:active{transform:scale(.97)}
+button.pri{background:var(--brand);color:var(--onbrand);border-color:transparent;box-shadow:0 6px 16px light-dark(#2f4bff40,#0008)}
+button.pri:hover{background:var(--brand2)}
+button.go{background:var(--mint);color:#06241a;border-color:transparent}
+button.link{border:0;background:none;color:var(--brand);text-decoration:none;padding:8px 6px;font-weight:700;box-shadow:none}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+select,input[type=date],input[type=text],input[type=number],textarea{min-height:48px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px 12px;width:100%}
+textarea{font:inherit;font-size:16px;min-height:90px;color:inherit}
+label{display:block;margin:12px 0 4px;font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}
+nav.tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;padding:6px;background:light-dark(#ffffffe6,#171b33e6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:24px;box-shadow:0 10px 30px light-dark(#14183326,#000a);z-index:5;max-width:560px;margin:0 auto}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11.5px;font-weight:700;color:var(--mute);text-decoration:none;min-height:54px;justify-content:center;border-radius:18px}
+nav.tabs a[aria-current=page]{color:var(--brand);background:light-dark(#e8ecff,#252c57)}
+nav.tabs svg{width:22px;height:22px}
+@media(min-width:900px){nav.tabs{top:14px;bottom:auto}body{padding:96px 0 24px}}
+/* hero countdown */
+.hero{position:relative;overflow:hidden;background:#2f4bff;color:#fff;border-radius:28px;padding:22px 20px;margin:4px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;box-shadow:0 14px 34px light-dark(#2f4bff40,#0009)}
+.hero h1{color:#fff;margin:2px 0 4px;font-size:clamp(26px,6.5vw,40px);position:relative}
+.hero p{margin:0;opacity:.9;position:relative}
+.hero .lead{font-size:14px;opacity:.85;position:relative}
+.hero .num{position:relative;text-align:center;background:var(--sun);color:#141833;border-radius:24px;padding:12px 16px;min-width:108px;transform:rotate(3deg);box-shadow:0 8px 0 #0002}
+.hero .num b{display:block;font-size:clamp(44px,13vw,68px);line-height:.95;font-weight:800}
+.hero .num span{font-size:13px;font-weight:800}
+.hero svg.deco{position:absolute;right:-30px;bottom:-40px;width:220px;height:220px;opacity:.9;pointer-events:none}
+.hero .chips{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap;position:relative}
+.hero .chip{background:#ffffff26;color:#fff}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.k-learn{background:light-dark(#ffe3dc,#4a2219);color:light-dark(#b8341a,#ffb3a1)}
+.k-practise{background:light-dark(#fff1c7,#4a3b10);color:light-dark(#8a5d00,#ffd970)}
+.k-exam{background:light-dark(#e3e8ff,#232c66);color:light-dark(#2236c8,#a9b7ff)}
+.k-quiz{background:light-dark(#d5f6ea,#12392d);color:light-dark(#0b7a59,#7ae8c5)}
+.k-mixed{background:light-dark(#ece4ff,#2f2363);color:light-dark(#5a2fd6,#c8b4ff)}
+.k-paper{background:light-dark(#141833,#eef0ff);color:light-dark(#fff,#141833)}
+.count{display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap}
+.count b{font-size:clamp(56px,16vw,96px);line-height:.9;color:var(--brand);font-weight:800}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(22px,1fr));gap:5px;margin:12px 0}
+.map i{aspect-ratio:1;border-radius:7px;display:block;box-shadow:inset 0 0 0 1px var(--line)}
+.area-lbl{font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 2px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:4px;vertical-align:-1px;background:var(--k)}
+.bar{height:14px;border-radius:999px;background:var(--c0);overflow:hidden;display:flex;gap:2px}
+.bar span{display:block;height:100%}
+.topic{border-top:1px solid var(--line);padding:14px 0}
+.topic:first-child{border-top:0}
+.tname{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-weight:700}
+.tag{font-size:12px;border:0;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--mute);white-space:nowrap;font-weight:700}
+.lik{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.lik button{padding:4px 0;font-weight:800;border-width:2px;border-radius:14px}
+.lik .ntb{grid-column:1/-1;font-weight:700;font-size:14px;min-height:38px}
+.lik button[aria-pressed=true]{background:var(--k);border-color:var(--k);color:var(--kt,#111);box-shadow:0 4px 12px #0002}
+.likcap{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+/* session cards */
+.sess{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;border:0;padding:14px;margin:10px 0;border-radius:18px;background:var(--soft);position:relative}
+.sess:first-child{margin-top:0}
+.sess .dot{margin-top:6px}
+.dot{width:14px;height:14px;border-radius:50%;flex:none;background:var(--k);box-shadow:0 0 0 3px var(--card)}
+.sess .grow{flex:1 1 calc(100% - 30px);order:1}.sess .dot{order:0}.sess>.how{order:2}.sess>button{order:3}.sess>button:first-of-type{margin-left:auto}
+.sess .grow strong{font-size:17px}
+.sess>button{margin-top:2px}
+.sess>.how{flex-basis:100%;padding-left:26px;margin-top:-6px}
+.how summary{min-height:36px;font-size:14px;color:var(--brand);font-weight:700}.how ol{margin:4px 0 6px;padding-left:20px}.how li{margin:4px 0}
+.card>.sess:only-child{margin:0}
+/* plan */
+.weekhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.weekhead h2{margin:0;flex:1}
+.weekhead .chip{font-size:13px}
+.day{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.day h3{margin:0;font-size:15px;white-space:nowrap}
+.day.is-today h3{color:var(--brand)}
+.day ul{margin:0;padding:0;list-style:none}
+.day li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;flex-wrap:wrap}
+.day li .dot{margin-top:5px}
+.day li>span:not(.dot){flex:1}
+.exam-day{background:light-dark(#ffe3dc,#4a2219);color:light-dark(#8f2510,#ffc2b3);border-radius:14px;padding:10px 12px;border:0;margin:4px 0}
+.exam-day.off{background:var(--soft);color:var(--mute)}
+.rules{width:100%;border-collapse:collapse;font-size:14px}.rules th,.rules td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}.rules td+td,.rules th+th{text-align:right;white-space:nowrap}
+.mv{min-height:32px;padding:0 6px}
+.lens>*{flex:1 1 60px}
+/* progress */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{border:0;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px;background:var(--soft)}
+.tile:nth-child(1){background:light-dark(#fff1c7,#3b3214)}.tile:nth-child(2){background:light-dark(#d5f6ea,#123329)}.tile:nth-child(3){background:light-dark(#e3e8ff,#20284f)}
+.tile b{font-size:clamp(20px,5.5vw,28px);line-height:1.1;white-space:nowrap;font-weight:800}.tile span{font-size:13px;color:var(--mute);font-weight:700}.tile small{font-size:12px;color:var(--ink)}
+.chart{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;height:220px;margin:10px 0 6px}
+.yax{display:flex;flex-direction:column;justify-content:space-between;font-size:12px;color:var(--mute);padding-bottom:22px;text-align:right}
+.cols{display:flex;gap:6px;align-items:stretch;border-bottom:1px solid var(--line);overflow-x:auto}
+.col{flex:1 0 22px;max-width:56px;min-height:0;border:0;background:none;padding:0;display:flex;flex-direction:column;cursor:pointer;border-radius:8px;box-shadow:none}
+.col .stack{flex:1;display:flex;flex-direction:column;gap:2px;justify-content:flex-end;background:var(--c0);border-radius:6px 6px 0 0;overflow:hidden}
+.col .stack span{display:block;width:100%}.col .stack span:first-child{border-radius:4px 4px 0 0}
+.col .xl{font-size:11px;color:var(--mute);height:22px;line-height:22px;white-space:nowrap;text-align:center}
+.col:hover .stack,.col:focus-visible .stack{outline:2px solid var(--ink);outline-offset:1px}
+.ptip{position:absolute;top:0;background:var(--card);border-radius:14px;padding:10px 12px;font-size:13px;box-shadow:0 10px 30px #0003;z-index:3;min-width:190px;pointer-events:none}
+.ptip div{display:flex;align-items:center;gap:6px}.ptip i{width:10px;height:10px;border-radius:3px;display:inline-block}.ptip b{margin-left:auto;padding-left:10px}
+@media(max-width:420px){.col .xl{font-size:10px}.tile small{font-size:11px}.hero{padding:18px 16px}.hero .num{min-width:92px}}
+.tipnav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:0 -2px}.tipnav a{flex:none;text-decoration:none;font-size:13px;font-weight:800;border-radius:999px;padding:8px 14px;background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.tipcard h2{margin-top:0;display:flex;gap:10px;align-items:center}.tipcard h2 .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none}
+.tipcard ul{padding-left:20px;margin:6px 0}.tipcard li{margin:8px 0}.tipcard li b{font-weight:800}
+.dayplan{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.dayplan li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--soft);margin:0}
+.dayplan time{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dayplan .brk{background:transparent;border:2px dashed var(--line)}
+.dayplan .k{display:inline-block;margin-left:4px}
+.dont{background:light-dark(#fff4f1,#2a1813);border-radius:14px;padding:10px 14px;margin-top:8px}
+.warn{border-left:6px solid var(--coral)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.chk{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:500;margin:0}
+.chk input{width:22px;height:22px;accent-color:var(--brand)}
+.weekgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.weekgrid label{text-align:center;font-size:13px;margin:0}
+.weekgrid select{padding:4px 0;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;border-radius:12px}
+.modal{position:fixed;inset:0;background:#0b0e2299;backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.modal .card{width:min(560px,100%);max-height:92vh;overflow:auto;margin:0;border-radius:26px 26px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.modal{align-items:center}.modal .card{border-radius:26px}}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;z-index:10;font-size:14px;font-weight:700;box-shadow:0 10px 30px #0004}
+.empty{text-align:center;padding:28px 12px}
+.wiz .bar{height:10px}
+.wiz .bar span{background:var(--brand)!important}
+@media(prefers-reduced-motion:no-preference){.map i{transition:background .3s}.hero,.sess{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
+
+/* Fast start, quick check and rewards */
+.dots{display:flex;gap:6px;margin:4px 0 16px}.dots span{height:8px;flex:1;border-radius:99px;background:var(--line)}.dots span.on{background:var(--brand)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.tiles .ctile:last-child:nth-child(odd){grid-column:1/-1}
+.ctile{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;min-height:100px;border-radius:20px;padding:18px 14px 12px;position:relative;overflow:hidden;box-shadow:var(--shadow);border-color:transparent}
+.ctile::before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--tc)}
+.ctile b{font-size:21px;font-weight:800}
+.ctile span{font-size:12.5px;color:var(--mute);font-weight:600;line-height:1.3}
+.ctile[aria-pressed=true]{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 13%,var(--card))}
+.ctile[aria-pressed=true]::after{content:"";position:absolute;right:10px;top:18px;width:24px;height:24px;border-radius:50%;background:var(--tc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/16px no-repeat}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.pills button{flex:1 1 auto}
+.pills button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:transparent}
+.presets{display:grid;gap:10px;margin:14px 0}
+.preset{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border-radius:20px;padding:14px 16px;min-height:72px;box-shadow:var(--shadow);border-color:transparent}
+.preset b{font-size:18px}.preset span{font-size:14px;color:var(--mute);font-weight:600}
+.preset[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,var(--card))}
+button.big{width:100%;min-height:56px;font-size:17px;margin-top:6px}
+.qcta{background:#5b32e6;color:#fff;display:flex;gap:16px;align-items:center}
+.qcta h3{margin:0 0 4px;color:#fff}.qcta p{margin:0 0 10px}
+.qcta button.pri{background:#fff;color:#3d1fb0;box-shadow:0 6px 16px #0003}
+.qbig{background:var(--sun);color:#141833;border-radius:18px;padding:8px 12px;text-align:center;transform:rotate(-4deg);flex:none;box-shadow:0 6px 0 #0002}
+.qbig b{display:block;font-size:36px;line-height:1;font-weight:800}.qbig span{font-size:12px;font-weight:800}
+.ccard{display:flex;gap:12px;align-items:center;text-decoration:none;background:#5b32e6;color:#fff}
+.ccard .arr{margin-left:auto;font-size:30px;line-height:1;font-weight:700}
+.arow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.arow:last-child{border-bottom:0}.arow .grow{flex:1}
+.ring{position:relative;width:64px;height:64px;flex:none}.ring svg{width:100%;height:100%;display:block}
+.ring>span,.ring>b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;font-weight:800;line-height:1}
+.ring>span small{font-size:9px;font-weight:700;color:var(--mute);margin-top:2px}
+.ring.sm{width:34px;height:34px}.ring.big{width:124px;height:124px;margin:4px auto 8px}.ring.big>b{font-size:30px}
+.todayhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:1.4em}.todayhead h2{margin:0 0 .3em}
+.eg{display:block;font-size:13.5px;line-height:1.4;color:var(--mute);margin:3px 0 2px;font-style:italic}
+.quiz .qtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qbar{height:10px;margin:6px 0 2px}.qbar span{background:var(--brand)!important;transition:width .3s}
+.qcard h2{margin:2px 0 4px;font-size:17px;color:var(--brand)}
+.qstem{font-size:20px;font-weight:700;line-height:1.4;margin:6px 0 16px}
+.qopts{display:grid;gap:10px}
+.qopt{display:flex;gap:12px;align-items:center;text-align:left;border-radius:16px;padding:10px 14px;min-height:58px;font-weight:600;font-size:17px}
+.qopt i{font-style:normal;font-weight:800;width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none;font-size:14px}
+.qopt:disabled{cursor:default;color:inherit;opacity:1}
+.qopt.right{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 18%,var(--card))}.qopt.right i{background:var(--mint);color:#06241a}
+.qopt.wrong{border-color:var(--c1);background:color-mix(in srgb,var(--c1) 12%,var(--card))}.qopt.wrong i{background:var(--c1);color:#fff}
+.qopt.dim{opacity:.5}
+.qalt{margin-top:12px}.qalt button{font-size:15px}
+.qfb{margin:14px 0 6px;padding:12px 14px;border-radius:14px;background:var(--soft)}
+.qfb.good{background:color-mix(in srgb,var(--mint) 22%,var(--card))}.qfb.bad{background:color-mix(in srgb,var(--c2) 28%,var(--card))}
+.qself{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}.qself h3{margin:0 0 2px}.qself p.small{margin:0 0 4px}
+.qres{text-align:center}.qres h1{margin:4px 0}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:20;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:8px;height:14px;border-radius:2px;animation:fall 2s cubic-bezier(.2,.6,.4,1) forwards}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(var(--r))}}
+@media(prefers-reduced-motion:no-preference){.qopt.right,.qopt.wrong{animation:pop .3s ease}@keyframes pop{50%{transform:scale(1.03)}}}
+.pick summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px solid var(--line)}
+.pick>label{padding-left:32px}
+.qcta.alt{background:#2f4bff}.qcta.alt button.pri{color:#1f35d9}
+</style>
+</head>
+<body>
+<main id="app"><h1>Maths revision organiser</h1><p>Loading…</p></main>
+<nav class="tabs" id="tabs" hidden></nav>
+<div id="layer"></div>
+<script>
+{
+/* ---------- Syllabus data. "*" at the end = Higher tier / Extended / HL only ---------- */
+const COURSES={
+gcse:{name:"GCSE Maths (England)",boards:"AQA 8300, Edexcel 1MA1, OCR J560: same national content",levels:["Foundation","Higher"],areas:{
+"Number":["Place value, ordering and negative numbers","The four operations, BIDMAS","Fractions, decimals and percentages","Factors, multiples, primes, HCF and LCM","Powers, roots and laws of indices","Standard form","Rounding, estimation and error intervals","Counting strategies (product rule)","Surds*","Upper and lower bounds calculations*","Recurring decimals to fractions*"],
+"Algebra":["Simplifying and algebraic notation","Expanding and factorising","Substitution and using formulae","Rearranging formulae","Solving linear equations","Linear simultaneous equations","Solving quadratics by factorising","Linear inequalities","Sequences and the nth term","Straight-line graphs y = mx + c","Quadratic, cubic and reciprocal graphs","Real-life graphs","Factorising quadratics when a ≠ 1*","Quadratic formula and completing the square*","Simultaneous equations, linear and quadratic*","Quadratic inequalities*","nth term of quadratic sequences*","Exponential and trigonometric graphs*","Graph transformations*","Equation of a circle and tangents*","Functions: composite and inverse*","Iteration*","Algebraic fractions*","Algebraic proof*","Gradients and areas under graphs*"],
+"Ratio, proportion and rates":["Simplifying and sharing in a ratio","Direct and inverse proportion","Percentage change and reverse percentages","Compound interest, growth and decay","Speed, density and pressure","Converting units and compound units","Scale drawings and maps","Best buys","Proportion equations (y ∝ x², y ∝ 1/x)*"],
+"Geometry and measures":["Angle facts and parallel lines","Angles in polygons","Properties of 2D shapes","Constructions and loci","Bearings","Perimeter and area","Circles: circumference and area","Arcs and sectors","Volume and surface area of prisms and cylinders","Cones, spheres and pyramids","Plans and elevations","Pythagoras' theorem","Right-angled trigonometry (SOHCAHTOA)","Exact trig values","Transformations","Congruence and similarity","Vectors","Sine rule, cosine rule and ½ab sin C*","3D Pythagoras and trigonometry*","Negative and fractional enlargements*","Similar areas and volumes*","Circle theorems*","Vector proof*"],
+"Probability":["Probability basics and expected outcomes","Relative frequency","Sample spaces, sets and Venn diagrams","Tree diagrams","Conditional probability*"],
+"Statistics":["Sampling and data types","Averages and range","Tables, bar charts, pie charts, frequency polygons","Scatter graphs and correlation","Time series","Cumulative frequency and box plots*","Histograms*"]}},
+igcse:{name:"Cambridge IGCSE Mathematics 0580",boards:"Syllabus for exams 2025–2027",levels:["Core","Extended"],areas:{
+"Number":["Types of number","Sets and Venn diagrams","Powers and roots","Fractions, decimals and percentages","Ordering","The four operations","Indices","Standard form","Estimation","Limits of accuracy","Ratio and proportion","Rates","Percentages","Using a calculator","Time","Money","Exponential growth and decay*","Surds*"],
+"Algebra and graphs":["Introduction to algebra","Algebraic manipulation","Indices II","Equations","Inequalities","Sequences","Graphs in practical situations","Graphs of functions","Sketching curves","Algebraic fractions*","Proportion*","Differentiation*","Functions*"],
+"Coordinate geometry":["Coordinates","Drawing linear graphs","Gradient of linear graphs","Equations of linear graphs","Parallel lines","Length and midpoint*","Perpendicular lines*"],
+"Geometry":["Geometrical terms","Geometrical constructions","Scale drawings","Similarity","Symmetry","Angles","Circle theorems I","Circle theorems II*"],
+"Mensuration":["Units of measure","Area and perimeter","Circles, arcs and sectors","Surface area and volume","Compound shapes and parts of shapes"],
+"Trigonometry":["Pythagoras' theorem","Right-angled triangles","Exact trigonometric values*","Trigonometric functions*","Non-right-angled triangles*","Pythagoras and trigonometry in 3D*"],
+"Transformations and vectors":["Transformations","Vectors in two dimensions*","Magnitude of a vector*","Vector geometry*"],
+"Probability":["Introduction to probability","Relative and expected frequencies","Probability of combined events","Conditional probability*"],
+"Statistics":["Classifying statistical data","Interpreting statistical data","Averages and range","Statistical charts and diagrams","Scatter diagrams","Cumulative frequency diagrams*","Histograms*"]}},
+alevel:{name:"A Level Mathematics",boards:"AQA 7357, Edexcel 9MA0, OCR H240: same national content",levels:["Full A Level"],areas:{
+"Pure: algebra and functions":["Proof, including proof by contradiction","Indices and surds","Quadratics and the discriminant","Simultaneous equations and inequalities","Polynomials and the factor theorem","Graphs, functions and transformations","Modulus, composite and inverse functions","Partial fractions"],
+"Pure: coordinates and sequences":["Straight lines","Circles","Parametric equations","Binomial expansion","Arithmetic and geometric sequences and series","Sigma notation and recurrence relations"],
+"Pure: trigonometry":["Sine and cosine rules, area of a triangle","Trig graphs and equations","Radians, arcs and sectors, small angles","Reciprocal and inverse trig functions","Compound and double angle formulae","R cos(θ ± α) form and trig proof"],
+"Pure: exponentials and logs":["Exponential functions and e","Laws of logarithms","Modelling with exponentials and log graphs"],
+"Pure: calculus":["Differentiation from first principles","Gradients, tangents and normals","Stationary points, convex and concave","Chain, product and quotient rules","Implicit and parametric differentiation","Connected rates of change","Integration and area under a curve","Integration by substitution","Integration by parts","Integration with partial fractions","Differential equations (separating variables)"],
+"Pure: numerical methods and vectors":["Change of sign and iteration","Newton-Raphson","Trapezium rule","Vectors in 2D and 3D"],
+"Statistics":["Sampling and the large data set","Data presentation and interpretation","Measures of location and spread, coding","Correlation and regression","Probability, Venn and tree diagrams, conditional probability","Binomial distribution","Normal distribution","Hypothesis testing: binomial","Hypothesis testing: normal and correlation"],
+"Mechanics":["Modelling, quantities and units","Kinematics: SUVAT","Kinematics using calculus","Forces and Newton's laws","Connected particles and pulleys","Resolving forces and inclined planes","Friction","Moments","Projectiles"]}},
+ibaa:{name:"IB Mathematics: analysis and approaches",boards:"Current course, exams up to Nov 2028",levels:["SL","HL"],areas:{
+"Number and algebra":["Standard form","Arithmetic sequences and series","Geometric sequences and series","Compound interest and depreciation","Exponents and logarithms","Simple deductive proof","Approximation and errors","Binomial theorem","Counting principles, permutations, combinations*","Partial fractions*","Complex numbers: Cartesian, polar, Euler form*","De Moivre's theorem and roots*","Proof by induction, contradiction, counterexample*","Systems of linear equations*"],
+"Functions":["Equations of straight lines","Functions, domain, range, inverse","Graphs and key features","Composite functions","Quadratic functions","Reciprocal and rational functions","Exponential and log functions","Solving equations analytically and graphically","Transformations of graphs","Polynomials, factor and remainder theorems*","Sum and product of roots*","Further rational functions*","Odd, even and self-inverse functions*","Modulus functions and inequalities*"],
+"Geometry and trigonometry":["Volume and surface area of 3D solids","Sine rule, cosine rule, area of a triangle","Angles of elevation and bearings","Radians, arcs and sectors","Unit circle and exact values","Trig identities, double angle formulae","Circular functions and their graphs","Solving trig equations","Reciprocal and inverse trig functions*","Compound angle identities*","Vectors and the scalar product*","Vector equations of lines*","Vector product*","Equations of planes, intersections*"],
+"Statistics and probability":["Sampling and data collection","Summary statistics and box plots","Cumulative frequency and histograms","Correlation and regression","Probability, Venn and tree diagrams","Conditional probability and independence","Discrete random variables","Binomial distribution","Normal distribution and standardisation","Bayes' theorem*","Continuous random variables*","Variance of random variables*"],
+"Calculus":["Limits and introduction to derivatives","Tangents and normals","Chain, product and quotient rules","Derivatives of exp, ln, sin, cos, tan","Stationary points, second derivative, optimisation","Kinematics","Integration and definite integrals","Areas under and between curves","Integration by substitution","Continuity, differentiability, first principles*","Limits and L'Hôpital's rule*","Implicit differentiation, related rates*","Integration by parts, further integration*","Volumes of revolution*","Differential equations, Euler's method, slope fields*","Maclaurin series*"]}},
+ibai:{name:"IB Mathematics: applications and interpretation",boards:"Current course, exams up to Nov 2028",levels:["SL","HL"],areas:{
+"Number and algebra":["Standard form","Arithmetic sequences and series","Geometric sequences and series","Financial maths: interest, annuities, amortisation","Exponents and logarithms","Approximation and errors","Laws of logarithms*","Complex numbers*","Matrices*","Eigenvalues and eigenvectors*"],
+"Functions":["Equations of straight lines","Functions, domain, range, inverse","Graphing with technology","Linear, quadratic and cubic models","Exponential and sinusoidal models","Direct and inverse variation","Composite functions and transformations*","Logistic and piecewise models*","Linearising data with logarithms*"],
+"Geometry and trigonometry":["Distance and midpoint in 3D","Volume and surface area","Trigonometry in triangles, sine and cosine rules","Angles of elevation and bearings","Perpendicular bisectors","Voronoi diagrams","Radians, arcs and sectors*","Unit circle and identities*","Matrix transformations*","Vectors, scalar and vector product*","Vectors in kinematics*","Graph theory: walks, trees, adjacency matrices*","Minimum spanning tree, Chinese postman, travelling salesman*"],
+"Statistics and probability":["Sampling and data collection","Summary statistics and presentation","Correlation and linear regression","Probability, Venn and tree diagrams","Discrete random variables","Binomial distribution","Normal distribution","Spearman's rank correlation","Chi-squared tests","Poisson distribution*","Linear combinations of random variables*","Confidence intervals and t-tests*","Hypothesis testing (binomial, Poisson, correlation)*","Non-linear regression*","Markov chains and transition matrices*"],
+"Calculus":["Introduction to differentiation","Gradients, tangents and normals","Maximum, minimum and optimisation","Introduction to integration","Trapezium rule and areas","Further differentiation rules*","Second derivatives*","Kinematics*","Volumes of revolution*","Differential equations and slope fields*","Euler's method*","Coupled and second-order differential equations*"]}}};
+/* Quick-check questions: one per topic. [question, correct answer, wrong, wrong, wrong].
+   Looked up by "course:Topic name" first, then by "Topic name" (shared between courses). */
+const QB={
+/* ---------- GCSE (and shared) ---------- */
+"Place value, ordering and negative numbers":["Work out −7 + 3 − (−5).","1","−9","−15","9"],
+"The four operations, BIDMAS":["Work out 3 + 4 × 2².","19","28","67","121"],
+"Fractions, decimals and percentages":["Work out 2/3 of 45.","30","15","22.5","67.5"],
+"Factors, multiples, primes, HCF and LCM":["What is the lowest common multiple (LCM) of 12 and 18?","36","6","72","216"],
+"Powers, roots and laws of indices":["Simplify x⁵ × x³.","x⁸","x¹⁵","x²","2x⁸"],
+"Standard form":["Write 0.00045 in standard form.","4.5 × 10⁻⁴","4.5 × 10⁻⁵","45 × 10⁻⁵","4.5 × 10⁴"],
+"Rounding, estimation and error intervals":["A length L is 6.4 cm to 1 decimal place. What is its error interval?","6.35 ≤ L < 6.45","6.3 ≤ L < 6.5","6.35 < L ≤ 6.45","6.4 ≤ L < 6.45"],
+"Counting strategies (product rule)":["A menu has 4 starters and 6 mains. How many different starter-and-main meals can you choose?","24","10","20","30"],
+"Surds":["Simplify √50.","5√2","25√2","2√5","10√5"],
+"Upper and lower bounds calculations":["a = 8 and b = 3, both to the nearest whole number. What is the upper bound of a − b?","6","5","5.5","4"],
+"Recurring decimals to fractions":["Write 0.444… (0.4 recurring) as a fraction.","4/9","2/5","4/99","11/25"],
+"Simplifying and algebraic notation":["Simplify 3a + 5b − a + 2b.","2a + 7b","4a + 7b","2a + 3b","9ab"],
+"Expanding and factorising":["Factorise fully 6x² + 9x.","3x(2x + 3)","3(2x² + 3x)","x(6x + 9)","6x(x + 9)"],
+"Substitution and using formulae":["v = u + at. Find v when u = 5, a = −2 and t = 4.","−3","13","3","12"],
+"Rearranging formulae":["Make x the subject of y = 3x − 7.","x = (y + 7)/3","x = (y − 7)/3","x = y/3 + 7","x = 3y + 7"],
+"Solving linear equations":["Solve 5x − 3 = 2x + 12.","x = 5","x = 3","x = 15","x = 9/7"],
+"Linear simultaneous equations":["Solve x + y = 10 and x − y = 4.","x = 7, y = 3","x = 3, y = 7","x = 6, y = 4","x = 14, y = −4"],
+"Solving quadratics by factorising":["Solve x² − 5x + 6 = 0.","x = 2 or x = 3","x = −2 or x = −3","x = 1 or x = 6","x = −1 or x = 6"],
+"Linear inequalities":["Solve 3x + 4 > 19.","x > 5","x < 5","x ≥ 5","x > 23/3"],
+"Sequences and the nth term":["What is the nth term of 4, 7, 10, 13, …?","3n + 1","n + 3","3n + 4","4n + 3"],
+"Straight-line graphs y = mx + c":["What is the gradient of the line y = 4 − 2x?","−2","4","2","1/2"],
+"Quadratic, cubic and reciprocal graphs":["Which graph is in two separate parts that get closer and closer to both axes?","y = 1/x","y = x²","y = x³","y = 2x"],
+"Real-life graphs":["On a distance–time graph, what does a flat (horizontal) line show?","Not moving","Moving at a steady speed","Speeding up","Going back to the start"],
+"Factorising quadratics when a ≠ 1":["Factorise 2x² + 7x + 3.","(2x + 1)(x + 3)","(2x + 3)(x + 1)","(2x − 1)(x − 3)","(2x + 6)(x + 1)"],
+"Quadratic formula and completing the square":["Write x² + 6x + 2 in the form (x + a)² + b.","(x + 3)² − 7","(x + 3)² + 2","(x + 3)² + 11","(x + 6)² − 34"],
+"Simultaneous equations, linear and quadratic":["Solve y = x² and y = x + 2.","(2, 4) and (−1, 1)","(−2, 4) and (1, 1)","(2, 4) only","(1, 3) and (−2, 0)"],
+"Quadratic inequalities":["Solve x² < 9.","−3 < x < 3","x < 3","x < −3 or x > 3","x < ±3"],
+"nth term of quadratic sequences":["What is the nth term of 2, 5, 10, 17, …?","n² + 1","3n − 1","2n² + 1","n² + 3"],
+"Exponential and trigonometric graphs":["Every graph y = aˣ (with a > 0) passes through which point?","(0, 1)","(1, 0)","(0, 0)","(1, 1)"],
+"Graph transformations":["The graph of y = f(x) becomes y = f(x + 3). How does it move?","3 to the left","3 to the right","3 up","3 down"],
+"Equation of a circle and tangents":["What is the radius of the circle x² + y² = 49?","7","49","24.5","14"],
+"Functions: composite and inverse":["f(x) = 2x + 1. What is the inverse function f⁻¹(x)?","(x − 1)/2","(x + 1)/2","1/(2x + 1)","2x − 1"],
+"Iteration":["Use xₙ₊₁ = √(xₙ + 6) with x₀ = 1. What is x₁ to 3 decimal places?","2.646","2.645","2.449","3.000"],
+"Algebraic fractions":["Simplify (x² − 9)/(x + 3).","x − 3","x + 3","x² − 3","x − 9"],
+"Algebraic proof":["n is a whole number. Which expression is always odd?","2n + 1","2n","n + 1","3n"],
+"Gradients and areas under graphs":["On a velocity–time graph, what does the area under the graph give?","Distance travelled","Acceleration","Speed","Time taken"],
+"Simplifying and sharing in a ratio":["Share £60 in the ratio 2 : 3.","£24 and £36","£20 and £40","£12 and £18","£30 and £30"],
+"Direct and inverse proportion":["3 pens cost £1.80. How much do 7 pens cost?","£4.20","£3.60","£5.40","£12.60"],
+"Percentage change and reverse percentages":["After a 20% increase, a price is £48. What was it before?","£40","£38.40","£57.60","£28"],
+"Compound interest, growth and decay":["£500 is invested at 4% compound interest a year. Which calculation gives its value after 3 years?","500 × 1.04³","500 × 1.12","500 × 0.04³","500 + 3 × 1.04"],
+"Speed, density and pressure":["A car travels 150 km in 2.5 hours. What is its average speed?","60 km/h","375 km/h","37.5 km/h","65 km/h"],
+"Converting units and compound units":["How many cm² are there in 1 m²?","10 000","100","1000","1 000 000"],
+"Scale drawings and maps":["A map scale is 1 : 25 000. How far in real life is 4 cm on the map?","1 km","100 m","10 km","6.25 km"],
+"Best buys":["Which bag of rice is the best value?","500 g for £2.40","250 g for £1.25","1 kg for £5.00","300 g for £1.50"],
+"Proportion equations (y ∝ x², y ∝ 1/x)":["y is proportional to x². When x = 2, y = 12. Find y when x = 5.","75","30","48","150"],
+"Angle facts and parallel lines":["Two angles sit on a straight line. One is 115°. What is the other?","65°","75°","115°","245°"],
+"Angles in polygons":["What is each interior angle of a regular hexagon?","120°","60°","108°","720°"],
+"Properties of 2D shapes":["Which quadrilateral has exactly one pair of parallel sides?","Trapezium","Parallelogram","Rhombus","Kite"],
+"Constructions and loci":["The locus of points exactly 3 cm from a point P is…","A circle, radius 3 cm, centre P","A line 3 cm long","A square with 3 cm sides","Two parallel lines 3 cm apart"],
+"Bearings":["The bearing of B from A is 070°. What is the bearing of A from B?","250°","110°","290°","070°"],
+"Perimeter and area":["What is the area of a triangle with base 10 cm and height 6 cm?","30 cm²","60 cm²","16 cm²","32 cm²"],
+"Circles: circumference and area":["What is the area of a circle with radius 5 cm, in terms of π?","25π cm²","10π cm²","50π cm²","100π cm²"],
+"Arcs and sectors":["A sector has radius 6 cm and angle 90°. What is its area, in terms of π?","9π cm²","3π cm²","18π cm²","36π cm²"],
+"Volume and surface area of prisms and cylinders":["What is the volume of a cylinder with radius 3 cm and height 10 cm, in terms of π?","90π cm³","30π cm³","60π cm³","900π cm³"],
+"Cones, spheres and pyramids":["Using V = 4/3 πr³, what is the volume of a sphere with radius 3 cm?","36π cm³","12π cm³","27π cm³","108π cm³"],
+"Plans and elevations":["What is the view of a 3D shape from directly above called?","The plan","The front elevation","The side elevation","The net"],
+"Pythagoras' theorem":["A right-angled triangle has shorter sides 6 cm and 8 cm. How long is the longest side?","10 cm","14 cm","48 cm","√28 cm"],
+"Right-angled trigonometry (SOHCAHTOA)":["In a right-angled triangle, the side opposite angle x is 5 cm and the hypotenuse is 10 cm. Find x.","30°","60°","45°","26.6°"],
+"Exact trig values":["What is the exact value of cos 60°?","1/2","√3/2","1/√2","0"],
+"Transformations":["A shape is reflected in the line y = x. Where does the point (2, 5) go?","(5, 2)","(−2, 5)","(2, −5)","(−5, −2)"],
+"Congruence and similarity":["Shape B is an enlargement of shape A with scale factor 3. A side on A is 4 cm. How long is the matching side on B?","12 cm","7 cm","36 cm","4/3 cm"],
+"Vectors":["a = (2, 3) and b = (−1, 4) as column vectors. What is a + b?","(1, 7)","(3, −1)","(1, −1)","(−2, 12)"],
+"Sine rule, cosine rule and ½ab sin C":["A triangle has sides 5 cm and 8 cm with an angle of 30° between them. What is its area?","10 cm²","20 cm²","40 cm²","17.3 cm²"],
+"3D Pythagoras and trigonometry":["A cuboid measures 3 cm by 4 cm by 12 cm. How long is the longest diagonal inside it?","13 cm","19 cm","5 cm","15 cm"],
+"Negative and fractional enlargements":["A shape is enlarged by scale factor −2. What happens to it?","Twice as big and upside down","Twice as big, same way up","Half the size","Half the size and upside down"],
+"Similar areas and volumes":["Two similar solids have lengths in the ratio 1 : 3. What is the ratio of their volumes?","1 : 27","1 : 3","1 : 9","1 : 6"],
+"Circle theorems":["The angle at the centre of a circle is 140°. What is the angle at the edge standing on the same arc?","70°","140°","280°","40°"],
+"Vector proof":["OA = a and OB = b. M is the midpoint of AB. What is OM?","½(a + b)","a + b","½(b − a)","b − a"],
+"Probability basics and expected outcomes":["A fair dice is rolled 60 times. How many sixes would you expect?","10","6","1/6","60"],
+"Relative frequency":["A drawing pin lands point up 18 times in 50 throws. Estimate the probability it lands point up.","0.36","0.18","18","0.5"],
+"Sample spaces, sets and Venn diagrams":["Two fair coins are flipped. What is the probability of two heads?","1/4","1/2","1/3","3/4"],
+"Tree diagrams":["The chance of rain is 0.3 each day, independently. What is the probability it rains on both of two days?","0.09","0.6","0.3","0.49"],
+"Conditional probability":["A bag has 3 red and 2 blue sweets. You take two without putting any back. What is the probability both are red?","3/10","9/25","2/5","6/25"],
+"Sampling and data types":["A person's height is which type of data?","Continuous","Discrete","Qualitative","Categorical"],
+"Averages and range":["What is the median of 3, 9, 4, 7, 1?","4","4.8","7","8"],
+"Tables, bar charts, pie charts, frequency polygons":["In a pie chart of 60 people, 15 chose blue. What angle is the blue slice?","90°","15°","25°","60°"],
+"Scatter graphs and correlation":["As the temperature goes up, ice cream sales go up. What type of correlation is this?","Positive","Negative","No correlation","Inverse"],
+"Time series":["What is a time series graph used for?","Showing how something changes over time","Comparing two variables","Showing parts of a whole","Showing grouped data"],
+"Cumulative frequency and box plots":["The lower quartile is 12 and the upper quartile is 30. What is the interquartile range?","18","42","21","9"],
+"Histograms":["On a histogram with unequal class widths, what does the height of each bar show?","Frequency density","Frequency","Class width","Cumulative frequency"],
+
+/* ---------- Cambridge IGCSE 0580 ---------- */
+"Types of number":["Which of these numbers is irrational?","√2","0.25","2/3","√9"],
+"Sets and Venn diagrams":["A = {1, 2, 3, 4} and B = {3, 4, 5}. What is A ∩ B?","{3, 4}","{1, 2, 3, 4, 5}","{1, 2}","{5}"],
+"Powers and roots":["Work out ∛64 + 3².","13","17","30","11"],
+"Ordering":["Which list goes from smallest to largest?","0.3, 1/3, 35%","1/3, 0.3, 35%","35%, 1/3, 0.3","0.3, 35%, 1/3"],
+"The four operations":["Work out −12 ÷ (−3) × 2.","8","−8","2","18"],
+"Indices":["Work out 2⁻³.","1/8","−8","−6","8"],
+"Estimation":["Estimate 49.8 × 3.1 by rounding each number to 1 significant figure.","150","154","120","200"],
+"Limits of accuracy":["A mass is 70 kg to the nearest 10 kg. What is its lower bound?","65 kg","60 kg","69.5 kg","75 kg"],
+"Ratio and proportion":["Divide 45 in the ratio 4 : 5.","20 and 25","18 and 27","4 and 5","9 and 36"],
+"Rates":["A tap fills a 60 litre tank in 12 minutes. What is the rate of flow?","5 litres per minute","0.2 litres per minute","48 litres per minute","720 litres per minute"],
+"Percentages":["Increase 80 by 15%.","92","95","12","68"],
+"Using a calculator":["Work out (3.2 + 5.6) ÷ 1.6.","5.5","6.7","3.5","8.8"],
+"Time":["A train leaves at 21 45 and the journey takes 2 hours 35 minutes. When does it arrive?","00 20","24 20","23 20","00 10"],
+"Money":["€1 = $1.08. How many dollars is €250?","$270","$231.48","$258","$2700"],
+"Exponential growth and decay":["A car worth $20 000 loses 15% of its value each year. What is it worth after 2 years?","$14 450","$14 000","$17 000","$15 000"],
+"igcse:Surds":["Rationalise the denominator of 6/√3.","2√3","6√3","3√2","3"],
+"Introduction to algebra":["Find the value of 3x² when x = 4.","48","144","24","36"],
+"Algebraic manipulation":["Expand and simplify (x + 5)(x − 2).","x² + 3x − 10","x² − 10","x² + 3x + 10","x² + 7x − 10"],
+"Indices II":["Simplify (2x³)².","4x⁶","2x⁶","4x⁵","2x⁹"],
+"Equations":["Solve (x + 4)/3 = 5.","x = 11","x = 1","x = 19","x = 3"],
+"Inequalities":["List the integers n with −2 < n ≤ 3.","−1, 0, 1, 2, 3","−2, −1, 0, 1, 2, 3","−1, 0, 1, 2","−2, −1, 0, 1, 2"],
+"Sequences":["What is the next term of 2, 6, 18, 54, …?","162","108","58","72"],
+"Graphs in practical situations":["On a speed–time graph, what does the gradient give?","Acceleration","Distance travelled","Speed","Time taken"],
+"Graphs of functions":["Which equation gives a U-shaped curve?","y = x² − 4","y = 2x − 4","y = 4/x","y = −2x + 4"],
+"Sketching curves":["Where does y = (x − 2)(x + 5) cross the x-axis?","x = 2 and x = −5","x = −2 and x = 5","x = 2 and x = 5","x = −10"],
+"Proportion":["y is inversely proportional to x. When x = 4, y = 6. Find y when x = 8.","3","12","6","1.5"],
+"Differentiation":["Differentiate y = x³ + 5x.","3x² + 5","3x² + 5x","x² + 5","3x³ + 5"],
+"Functions":["f(x) = 3x − 2 and g(x) = x². Find fg(2).","10","16","8","12"],
+"Coordinates":["Which point lies on the y-axis?","(0, 5)","(5, 0)","(5, 5)","(−5, 5)"],
+"Drawing linear graphs":["For y = 2x − 1, what is y when x = 3?","5","7","2","1"],
+"Gradient of linear graphs":["What is the gradient of the line through (1, 2) and (3, 8)?","3","1/3","6","2"],
+"Equations of linear graphs":["A line has gradient 4 and crosses the y-axis at (0, −3). What is its equation?","y = 4x − 3","y = −3x + 4","y = 4x + 3","y = x − 3"],
+"Parallel lines":["Which line is parallel to y = 5x + 2?","y = 5x − 7","y = 2x + 5","y = −5x + 2","y = −x/5 + 2"],
+"Length and midpoint":["What is the midpoint of (2, 7) and (8, 3)?","(5, 5)","(6, −4)","(10, 10)","(3, 2)"],
+"Perpendicular lines":["A line has gradient 2. What is the gradient of a line perpendicular to it?","−1/2","−2","1/2","2"],
+"Geometrical terms":["What is an angle of 200° called?","Reflex","Obtuse","Acute","Straight"],
+"Geometrical constructions":["What does the perpendicular bisector of a line AB do?","Cuts AB in half at right angles","Cuts the angle at A in half","Joins A to B","Runs parallel to AB"],
+"Scale drawings":["A plan uses 1 cm to represent 5 m. A wall is 22 m long. How long is it on the plan?","4.4 cm","110 cm","2.2 cm","27 cm"],
+"Similarity":["Two triangles are similar. The small one has sides 4 cm and 6 cm. The side matching 4 cm on the big one is 10 cm. What matches 6 cm?","15 cm","12 cm","8 cm","2.4 cm"],
+"Symmetry":["How many lines of symmetry does a regular pentagon have?","5","10","2","0"],
+"Angles":["What do the interior angles of a pentagon add up to?","540°","360°","720°","108°"],
+"Circle theorems I":["AB is a diameter of a circle and C is a point on the circle. What is angle ACB?","90°","180°","45°","60°"],
+"Circle theorems II":["One angle of a cyclic quadrilateral is 75°. What is the opposite angle?","105°","75°","285°","15°"],
+"Units of measure":["How many millilitres are in 2.5 litres?","2500","250","25 000","25"],
+"Area and perimeter":["A trapezium has parallel sides 5 cm and 9 cm and height 4 cm. What is its area?","28 cm²","56 cm²","18 cm²","180 cm²"],
+"Circles, arcs and sectors":["A sector has radius 10 cm and angle 72°. What is the arc length, in terms of π?","4π cm","20π cm","2π cm","10π cm"],
+"Surface area and volume":["What is the volume of a cuboid 4 cm by 5 cm by 6 cm?","120 cm³","148 cm³","15 cm³","60 cm³"],
+"Compound shapes and parts of shapes":["A 10 cm by 6 cm rectangle has a 4 cm by 2 cm rectangle cut out of it. What area is left?","52 cm²","68 cm²","60 cm²","22 cm²"],
+"Right-angled triangles":["A 5 m ladder leans against a wall at 60° to the ground. How high up the wall does it reach?","4.33 m","2.50 m","5.77 m","8.66 m"],
+"Exact trigonometric values":["What is the exact value of tan 45°?","1","√3","1/√3","0"],
+"Trigonometric functions":["Solve sin x = 0.5 for 0° ≤ x ≤ 360°.","30° and 150°","30° and 210°","30° and 330°","60° and 120°"],
+"Non-right-angled triangles":["In triangle ABC, a = 7, b = 8 and angle C = 60°. Find c.","√57","√113","13","15"],
+"Pythagoras and trigonometry in 3D":["A cube has edges of 2 cm. How long is the diagonal from one corner to the opposite corner?","2√3 cm","2√2 cm","6 cm","4 cm"],
+"Vectors in two dimensions":["a = (3, −1) as a column vector. What is 2a?","(6, −2)","(5, 1)","(6, −1)","(3, −2)"],
+"Magnitude of a vector":["What is the magnitude of the vector (5, 12)?","13","17","7","169"],
+"Vector geometry":["OA = a and OB = b. What is the vector AB?","b − a","a − b","a + b","½(a + b)"],
+"Introduction to probability":["The probability a spinner lands on red is 0.35. What is the probability it doesn't?","0.65","0.35","1.35","0.6"],
+"Relative and expected frequencies":["The probability a seed grows is 0.8. You plant 250 seeds. How many would you expect to grow?","200","80","250","50"],
+"Probability of combined events":["You flip a coin and roll a dice. What is the probability of a head and a 6?","1/12","2/3","1/8","1/36"],
+"Classifying statistical data":["The number of goals scored in a match is…","Discrete data","Continuous data","Categorical data","Qualitative data"],
+"Interpreting statistical data":["A two-way table shows 12 boys, and 8 of them walk to school. How many boys don't walk?","4","8","20","12"],
+"Statistical charts and diagrams":["A pie chart shows 36 students. What angle stands for one student?","10°","36°","1°","3.6°"],
+"Scatter diagrams":["What is a line of best fit on a scatter diagram used for?","Estimating one value from the other","Finding the mean","Joining every point","Finding the range"],
+"Cumulative frequency diagrams":["A cumulative frequency graph shows 80 values. At what height do you read across to find the median?","40","20","60","80"],
+
+/* ---------- A Level Maths ---------- */
+"Proof, including proof by contradiction":["To prove √2 is irrational by contradiction, what do you assume first?","√2 = a/b, a fraction in its lowest terms","√2 is irrational","√2 is a whole number","a² = b²"],
+"Indices and surds":["Work out 8^(2/3).","4","16/3","2","16"],
+"Quadratics and the discriminant":["For which k does x² + 6x + k = 0 have equal roots?","k = 9","k = 3","k = 36","k = −9"],
+"Simultaneous equations and inequalities":["Solve x² − x − 12 > 0.","x < −3 or x > 4","−3 < x < 4","x > 4","x < −4 or x > 3"],
+"Polynomials and the factor theorem":["f(x) = x³ − 2x² − 5x + 6. Which of these is a factor?","(x − 1)","(x + 1)","(x − 2)","(x + 3)"],
+"Graphs, functions and transformations":["y = f(x) becomes y = 2f(x). What is the transformation?","Stretch parallel to the y-axis, scale factor 2","Stretch parallel to the x-axis, scale factor 2","Stretch parallel to the x-axis, scale factor ½","Translation 2 units up"],
+"Modulus, composite and inverse functions":["Solve |x − 3| = 5.","x = 8 or x = −2","x = 8 only","x = 8 or x = 2","x = −8 or x = 2"],
+"Partial fractions":["Write 5/((x − 1)(x + 4)) as partial fractions.","1/(x − 1) − 1/(x + 4)","1/(x − 1) + 1/(x + 4)","5/(x − 1) − 5/(x + 4)","−1/(x − 1) + 1/(x + 4)"],
+"Straight lines":["Which is the line through (2, 3) with gradient −½?","x + 2y = 8","x + 2y = 4","2x + y = 7","x − 2y = −4"],
+"Circles":["What are the centre and radius of (x − 2)² + (y + 5)² = 16?","Centre (2, −5), radius 4","Centre (−2, 5), radius 4","Centre (2, −5), radius 16","Centre (2, 5), radius 4"],
+"Parametric equations":["x = t + 1 and y = t². What is the Cartesian equation?","y = (x − 1)²","y = x² − 1","y = (x + 1)²","y = x² + 1"],
+"Binomial expansion":["What is the coefficient of x² in (1 + 2x)⁵?","40","10","20","80"],
+"Arithmetic and geometric sequences and series":["What is the sum to infinity of 8 + 4 + 2 + 1 + …?","16","15","12","It has no sum to infinity"],
+"Sigma notation and recurrence relations":["uₙ₊₁ = 2uₙ − 1 and u₁ = 3. Find u₃.","9","5","17","7"],
+"Sine and cosine rules, area of a triangle":["In triangle ABC, A = 30°, B = 45° and a = 5 cm. Find b.","5√2 cm","(5√2)/2 cm","10 cm","5√3 cm"],
+"Trig graphs and equations":["How many solutions does sin x = 0.4 have for 0° ≤ x ≤ 360°?","2","1","4","0"],
+"Radians, arcs and sectors, small angles":["For a small angle θ in radians, cos θ is approximately…","1 − θ²/2","θ","θ²/2","1 − θ"],
+"Reciprocal and inverse trig functions":["What is sec θ?","1/cos θ","1/sin θ","1/tan θ","cos⁻¹ θ"],
+"Compound and double angle formulae":["Which expression equals sin 2θ?","2 sin θ cos θ","2 sin θ","cos²θ − sin²θ","sin²θ − cos²θ"],
+"R cos(θ ± α) form and trig proof":["3 cos θ + 4 sin θ = R cos(θ − α) with R > 0. What is R?","5","7","1","25"],
+"Exponential functions and e":["Differentiate y = e³ˣ.","3e³ˣ","e³ˣ","3xe³ˣ","e³ˣ/3"],
+"Laws of logarithms":["Write log 3 + 2 log 5 as a single logarithm.","log 75","log 30","log 13","log 225"],
+"Modelling with exponentials and log graphs":["y = axⁿ. You plot log y against log x and get a straight line. What is its gradient?","n","a","log a","log n"],
+"Differentiation from first principles":["From first principles, f′(x) is the limit as h → 0 of…","(f(x + h) − f(x))/h","(f(x + h) − f(x))/x","f(x + h)/h","(f(x) − f(h))/h"],
+"Gradients, tangents and normals":["What is the gradient of y = x² + 3x at x = 2?","7","10","4","13"],
+"Stationary points, convex and concave":["At a stationary point dy/dx = 0 and d²y/dx² = −4. What type of point is it?","A maximum","A minimum","A point of inflection","You can't tell"],
+"Chain, product and quotient rules":["Differentiate y = (2x + 1)⁵.","10(2x + 1)⁴","5(2x + 1)⁴","2(2x + 1)⁴","10(2x + 1)⁵"],
+"Implicit and parametric differentiation":["x = t² and y = 2t. Find dy/dx in terms of t.","1/t","t","4t","1/(2t)"],
+"Connected rates of change":["A circle's radius grows at 2 cm/s. How fast is its area growing when r = 5 cm?","20π cm²/s","10π cm²/s","50π cm²/s","4π cm²/s"],
+"Integration and area under a curve":["Work out the integral of 3x² from x = 0 to x = 2.","8","12","24","6"],
+"Integration by substitution":["Using u = x² + 1, what is ∫ 2x(x² + 1)³ dx?","¼(x² + 1)⁴ + c","(x² + 1)⁴ + c","½(x² + 1)⁴ + c","3(x² + 1)² + c"],
+"Integration by parts":["What is ∫ xeˣ dx?","xeˣ − eˣ + c","xeˣ + c","xeˣ + eˣ + c","½x²eˣ + c"],
+"Integration with partial fractions":["What is ∫ (1/(x − 1) − 1/(x + 1)) dx?","ln|(x − 1)/(x + 1)| + c","ln|x² − 1| + c","(x − 1)⁻² − (x + 1)⁻² + c","2 ln|x| + c"],
+"Differential equations (separating variables)":["Solve dy/dx = 2y, with y > 0.","y = Ae²ˣ","y = e²ˣ + c","y = 2x + c","y = Ax²"],
+"Change of sign and iteration":["f is continuous, f(1) = −2 and f(2) = 3. What can you say?","There is a root between 1 and 2","The root is 1.5","There is no root","There is a root bigger than 2"],
+"Newton-Raphson":["Which is the Newton–Raphson formula?","xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)","xₙ₊₁ = xₙ − f′(xₙ)/f(xₙ)","xₙ₊₁ = xₙ + f(xₙ)/f′(xₙ)","xₙ₊₁ = f(xₙ)/f′(xₙ)"],
+"Trapezium rule":["You use the trapezium rule for the area under y = x² (a curve that bends upwards). The answer is…","An overestimate","An underestimate","Exact","Impossible to judge"],
+"Vectors in 2D and 3D":["What is the magnitude of 2i − 3j + 6k?","7","5","11","49"],
+"Sampling and the large data set":["Choosing every 10th name from a list is which kind of sampling?","Systematic","Simple random","Stratified","Quota"],
+"Data presentation and interpretation":["A common rule says an outlier is more than 1.5 × IQR away from…","The nearest quartile","The median","The mean","The range"],
+"Measures of location and spread, coding":["Data are coded using y = x − 50. The mean of y is 3. What is the mean of x?","53","47","3","150"],
+"Correlation and regression":["The product moment correlation coefficient is r = −0.92. What does this show?","Strong negative linear correlation","Weak negative correlation","Strong positive correlation","No correlation"],
+"Probability, Venn and tree diagrams, conditional probability":["P(A) = 0.5, P(B) = 0.4 and P(A ∩ B) = 0.1. Find P(A | B).","0.25","0.2","0.1","0.04"],
+"Binomial distribution":["X ~ B(10, 0.3). What is the mean of X?","3","0.3","2.1","7"],
+"Normal distribution":["X ~ N(50, 4²). Roughly what percentage of values lie between 42 and 58?","95%","68%","99.7%","50%"],
+"Hypothesis testing: binomial":["In a 5% significance test the p-value is 0.03. What do you conclude?","Reject H₀: there is evidence for H₁","Accept H₀","Reject H₁","There isn't enough information"],
+"Hypothesis testing: normal and correlation":["A sample of 25 is taken from N(μ, 10²). What is the standard deviation of the sample mean?","2","10","0.4","4"],
+"Modelling, quantities and units":["What is the SI unit of force?","The newton (N)","The kilogram (kg)","The joule (J)","The watt (W)"],
+"Kinematics: SUVAT":["u = 4 m/s, a = 2 m/s² and t = 3 s. Find v.","10 m/s","6 m/s","7 m/s","24 m/s"],
+"Kinematics using calculus":["Displacement s = t³ − 2t. What is the velocity when t = 2?","10","4","12","6"],
+"Forces and Newton's laws":["A resultant force of 10 N acts on a 4 kg mass. What is its acceleration?","2.5 m/s²","40 m/s²","0.4 m/s²","14 m/s²"],
+"Connected particles and pulleys":["Two particles hang on a light inextensible string over a smooth pulley. What is the same for both?","The tension and the size of the acceleration","Their masses","Their weights","Nothing"],
+"Resolving forces and inclined planes":["A particle of mass m rests on a smooth slope at angle θ. What is the part of its weight acting down the slope?","mg sin θ","mg cos θ","mg tan θ","mg"],
+"Friction":["The coefficient of friction is 0.3 and the normal reaction is 50 N. What is the most friction can be?","15 N","150 N","50.3 N","166.7 N"],
+"Moments":["A 20 N force acts at right angles, 3 m from a pivot. What is its moment?","60 Nm","6.67 Nm","23 Nm","17 Nm"],
+"Projectiles":["Ignoring air resistance, what happens to a projectile's horizontal velocity?","It stays the same","It increases","It decreases","It is zero at the top"],
+
+/* ---------- IB analysis and approaches (and shared with AI) ---------- */
+"Arithmetic sequences and series":["An arithmetic sequence has u₁ = 5 and d = 3. Find u₂₀.","62","65","60","57"],
+"Geometric sequences and series":["A geometric sequence has u₁ = 3 and r = 2. Find the sum of the first 5 terms.","93","48","96","30"],
+"Compound interest and depreciation":["$2000 is invested at 3% a year, compounded monthly. Which gives its value after 1 year?","2000(1 + 0.03/12)¹²","2000(1.03)¹²","2000(1.03)/12","2000(1.36)"],
+"Exponents and logarithms":["Solve 2ˣ = 32.","x = 5","x = 16","x = 6","x = 4"],
+"Simple deductive proof":["To prove an identity LHS ≡ RHS, you should…","Start from one side and turn it into the other","Try a few numbers","Assume it is true, then simplify both sides","Show it works for x = 0"],
+"Approximation and errors":["The exact value is 50 and an estimate is 48. What is the percentage error?","4%","2%","4.17%","96%"],
+"Binomial theorem":["What is the coefficient of x³ in (x + 2)⁵?","40","80","10","20"],
+"Counting principles, permutations, combinations":["How many ways can a committee of 3 be chosen from 8 people?","56","336","24","512"],
+"Complex numbers: Cartesian, polar, Euler form":["Write 1 + i in the form re^(iθ).","√2 e^(iπ/4)","2 e^(iπ/4)","√2 e^(iπ/2)","e^(iπ/4)"],
+"De Moivre's theorem and roots":["What is (cos θ + i sin θ)⁵?","cos 5θ + i sin 5θ","5 cos θ + 5i sin θ","cos⁵θ + i sin⁵θ","cos 5θ − i sin 5θ"],
+"Proof by induction, contradiction, counterexample":["In a proof by induction, after showing it works for n = 1, what comes next?","Assume it's true for n = k and show it's true for n = k + 1","Check n = 2 and n = 3","Assume it's true for all n","Show it's true for n = k"],
+"Systems of linear equations":["Three equations in x, y and z have infinitely many solutions. What do their three planes do?","Meet in a line (or are the same plane)","Meet at a single point","Are all parallel","Form a triangular prism"],
+"Equations of straight lines":["What is the gradient of 3x + 2y = 6?","−3/2","3/2","3","−2/3"],
+"Functions, domain, range, inverse":["f(x) = √(x − 4). What is the largest possible domain?","x ≥ 4","x > 4","x ≥ 0","All real x"],
+"Graphs and key features":["Where is the vertex of y = (x − 3)² + 2?","(3, 2)","(−3, 2)","(3, −2)","(2, 3)"],
+"Composite functions":["f(x) = x + 2 and g(x) = 3x. Find (f ∘ g)(4).","14","18","24","9"],
+"Quadratic functions":["What is the axis of symmetry of y = 2x² − 8x + 1?","x = 2","x = −2","x = 4","x = −4"],
+"Reciprocal and rational functions":["What is the vertical asymptote of y = 3/(x − 2) + 1?","x = 2","x = −2","y = 1","x = 3"],
+"Exponential and log functions":["What is the inverse of f(x) = eˣ?","ln x","e⁻ˣ","1/eˣ","log₁₀ x"],
+"Solving equations analytically and graphically":["On a GDC, the solutions of f(x) = g(x) are…","The x-coordinates where the two graphs cross","The y-intercepts","The zeros of f","The turning points"],
+"Transformations of graphs":["y = f(x) becomes y = f(x − 2) + 3. What is the translation?","2 right and 3 up","2 left and 3 up","2 right and 3 down","3 right and 2 up"],
+"Polynomials, factor and remainder theorems":["What is the remainder when x³ + 2x − 5 is divided by (x − 2)?","7","−17","0","11"],
+"Sum and product of roots":["What is the sum of the roots of 2x³ − 6x² + x − 4 = 0?","3","−3","2","−6"],
+"Further rational functions":["What is the oblique asymptote of y = (x² + 1)/x?","y = x","y = x + 1","x = 0","y = 1"],
+"Odd, even and self-inverse functions":["Which function is odd?","f(x) = x³","f(x) = x²","f(x) = cos x","f(x) = eˣ"],
+"Modulus functions and inequalities":["Solve |2x − 1| < 5.","−2 < x < 3","x < 3","−3 < x < 2","x < −2 or x > 3"],
+"Volume and surface area of 3D solids":["Using S = 4πr², what is the surface area of a sphere with radius 3 cm?","36π cm²","12π cm²","9π cm²","108π cm²"],
+"Sine rule, cosine rule, area of a triangle":["A triangle has sides 7 and 10 with a 150° angle between them. What is its area?","17.5","35","30.3","8.75"],
+"Angles of elevation and bearings":["From 50 m away, the angle of elevation to the top of a tower is 30°. How tall is the tower?","28.9 m","25 m","43.3 m","86.6 m"],
+"Radians, arcs and sectors":["What is 135° in radians?","3π/4","2π/3","5π/6","3π/2"],
+"Unit circle and exact values":["What is the exact value of sin(5π/6)?","1/2","−1/2","√3/2","−√3/2"],
+"Trig identities, double angle formulae":["sin θ = 3/5 and cos θ = 4/5. Find sin 2θ.","24/25","6/5","7/25","12/25"],
+"Circular functions and their graphs":["What is the period of y = 3 sin(2x)?","π","2π","π/2","3"],
+"Solving trig equations":["Solve cos x = 0 for 0 ≤ x ≤ 2π.","x = π/2 or 3π/2","x = 0 or π","x = π","x = π/2 only"],
+"ibaa:Reciprocal and inverse trig functions":["Which identity is true?","1 + tan²θ = sec²θ","1 + tan²θ = cosec²θ","1 + sec²θ = tan²θ","tan²θ − 1 = sec²θ"],
+"Compound angle identities":["What is sin(A + B)?","sin A cos B + cos A sin B","sin A + sin B","sin A cos B − cos A sin B","cos A cos B − sin A sin B"],
+"Vectors and the scalar product":["a = (1, 2, 3) and b = (4, −1, 2). Find a · b.","8","4","12","(4, −2, 6)"],
+"Vector equations of lines":["Which is the line through (1, 0, 2) in direction (3, 1, −1)?","r = (1, 0, 2) + λ(3, 1, −1)","r = (3, 1, −1) + λ(1, 0, 2)","r = λ(4, 1, 1)","r = (1, 0, 2) · (3, 1, −1)"],
+"Vector product":["Which vector is perpendicular to both a and b?","a × b","a · b","a + b","a − b"],
+"Equations of planes, intersections":["What is a normal vector to the plane 2x − y + 3z = 7?","(2, −1, 3)","(2, 1, 3)","(−1, 3, 7)","(1, 1, 1)"],
+"Sampling and data collection":["A school is split by year group and each year is sampled in proportion to its size. What kind of sampling is this?","Stratified","Quota","Systematic","Convenience"],
+"Summary statistics and box plots":["Q1 = 20 and Q3 = 32. Above what value is a data point an outlier?","50","44","38","48"],
+"Cumulative frequency and histograms":["A cumulative frequency graph shows 120 values. At what height do you read across for the upper quartile?","90","30","60","120"],
+"ibaa:Correlation and regression":["Pearson's r = 0.15. What does this suggest?","Very weak linear correlation","Strong positive correlation","Strong negative correlation","15% of the data are correlated"],
+"Probability, Venn and tree diagrams":["P(A) = 0.6, P(B) = 0.5 and P(A ∪ B) = 0.8. Find P(A ∩ B).","0.3","1.1","0.2","0.1"],
+"Conditional probability and independence":["A and B are independent, P(A) = 0.4 and P(B) = 0.5. Find P(A ∩ B).","0.2","0.9","0.1","0.7"],
+"Discrete random variables":["P(X = 0) = 0.2, P(X = 1) = 0.5, P(X = 2) = 0.3. Find E(X).","1.1","1","1.5","0.33"],
+"Normal distribution and standardisation":["X ~ N(60, 5²). What is the z-score of x = 70?","2","10","0.5","14"],
+"Bayes' theorem":["1% of people have a condition. A test is positive for 90% of people who have it and 5% of people who don't. Which gives P(has it | positive)?","0.009 ÷ (0.009 + 0.0495)","0.9","0.009","0.01 ÷ 0.05"],
+"Continuous random variables":["f(x) = kx for 0 ≤ x ≤ 2 is a probability density function. Find k.","1/2","2","1/4","1"],
+"Variance of random variables":["Var(X) = 4. Find Var(3X + 2).","36","14","12","38"],
+"Limits and introduction to derivatives":["What does the derivative f′(x) tell you?","The gradient of the tangent at x","The area under the curve","The y-intercept","The average value of f"],
+"Tangents and normals":["The gradient of a curve at a point is 4. What is the gradient of the normal there?","−1/4","−4","1/4","4"],
+"Derivatives of exp, ln, sin, cos, tan":["Differentiate y = ln(5x).","1/x","5/x","1/(5x)","ln 5"],
+"Stationary points, second derivative, optimisation":["Where does y = x² − 6x + 1 have its minimum?","x = 3","x = −3","x = 6","x = 1"],
+"Kinematics":["Velocity v(t) = 3t² − 12. When is the particle at rest (t ≥ 0)?","t = 2","t = 0","t = 4","t = 12"],
+"Integration and definite integrals":["What is ∫ cos x dx?","sin x + c","−sin x + c","−cos x + c","tan x + c"],
+"Areas under and between curves":["What is the area between y = x and y = x² from x = 0 to x = 1?","1/6","1/2","1/3","5/6"],
+"Continuity, differentiability, first principles":["At x = 0, the function f(x) = |x| is…","Continuous but not differentiable","Differentiable but not continuous","Continuous and differentiable","Neither"],
+"Limits and L'Hôpital's rule":["What is the limit of (sin x)/x as x → 0?","1","0","∞","It doesn't exist"],
+"Implicit differentiation, related rates":["Differentiate x² + y² = 25 implicitly. What is dy/dx?","−x/y","x/y","−y/x","2x + 2y"],
+"Integration by parts, further integration":["What is ∫ ln x dx?","x ln x − x + c","1/x + c","x ln x + c","(ln x)²/2 + c"],
+"Volumes of revolution":["y = f(x) from x = a to x = b is turned 360° about the x-axis. Which gives the volume?","π ∫ y² dx","π ∫ y dx","2π ∫ y dx","π (∫ y dx)²"],
+"Differential equations, Euler's method, slope fields":["Which step does Euler's method use?","yₙ₊₁ = yₙ + h·f(xₙ, yₙ)","yₙ₊₁ = h·yₙ","yₙ₊₁ = h·f(xₙ, yₙ)","yₙ₊₁ = yₙ + f(xₙ, yₙ)"],
+"Maclaurin series":["What are the first three terms of the Maclaurin series for eˣ?","1 + x + x²/2","1 + x + x²","x + x²/2 + x³/6","1 − x + x²/2"],
+
+/* ---------- IB applications and interpretation ---------- */
+"Financial maths: interest, annuities, amortisation":["On a GDC finance solver (TVM), what does PV stand for?","Present value: the amount at the start","Payment value","Percentage value","Profit value"],
+"ibai:Complex numbers":["Work out (2 + 3i)(1 − i).","5 + i","−1 + i","5 − i","2 − 3i"],
+"Matrices":["A has rows (1 2) and (3 4). What is det A?","−2","10","2","−10"],
+"Eigenvalues and eigenvectors":["A has rows (3 0) and (0 5). What are its eigenvalues?","3 and 5","0 and 8","15 only","8 and 15"],
+"Graphing with technology":["How do you find where y = x³ − 2x crosses the x-axis on a GDC?","Find its zeros","Find its maximum","Find its y-intercept","Find where it meets y = 1"],
+"Linear, quadratic and cubic models":["A ball's height is h(t) = −5t² + 20t. When does it land (t > 0)?","t = 4","t = 2","t = 5","t = 20"],
+"Exponential and sinusoidal models":["Tide height h(t) = 3 sin(30t°) + 5 metres. What is the highest tide?","8 m","3 m","5 m","15 m"],
+"Direct and inverse variation":["y = k/x, and y = 5 when x = 4. Find y when x = 10.","2","12.5","50","8"],
+"Composite functions and transformations":["f(x) = 2x and g(x) = x − 3. Find g(f(5)).","7","4","2","13"],
+"Logistic and piecewise models":["In the logistic model f(x) = L/(1 + Ce⁻ᵏˣ), what does L stand for?","The carrying capacity: the value the model levels off at","The starting value","The growth rate","The time to reach half"],
+"Linearising data with logarithms":["The data fit y = a·bˣ. What should you plot to get a straight line?","ln y against x","y against ln x","ln y against ln x","y against x²"],
+"Distance and midpoint in 3D":["What is the distance between (1, 2, 3) and (4, 6, 3)?","5","7","25","√7"],
+"Volume and surface area":["Using V = ⅓πr²h, what is the volume of a cone with radius 3 cm and height 4 cm?","12π cm³","36π cm³","4π cm³","15π cm³"],
+"Trigonometry in triangles, sine and cosine rules":["You know all three sides of a triangle. Which rule finds an angle?","The cosine rule","The sine rule","Pythagoras' theorem","SOHCAHTOA"],
+"Perpendicular bisectors":["What is the perpendicular bisector of A(0, 0) and B(4, 0)?","x = 2","y = 2","y = x","x = 4"],
+"Voronoi diagrams":["In a Voronoi diagram, each cell holds every point that is…","Closer to its site than to any other site","Within 1 km of its site","On the same side of the x-axis","Furthest from its site"],
+"ibai:Radians, arcs and sectors":["What is the arc length of a sector with radius 6 cm and angle 2 radians?","12 cm","3 cm","36 cm","6π cm"],
+"Unit circle and identities":["Which identity is always true?","sin²θ + cos²θ = 1","sin θ + cos θ = 1","tan θ = cos θ/sin θ","sin²θ − cos²θ = 1"],
+"Matrix transformations":["Which matrix gives a reflection in the x-axis?","Rows (1 0) and (0 −1)","Rows (−1 0) and (0 1)","Rows (0 1) and (1 0)","Rows (−1 0) and (0 −1)"],
+"Vectors, scalar and vector product":["a · b = 0, and neither vector is zero. What does this tell you?","a and b are perpendicular","a and b are parallel","a and b are equal","a and b have the same length"],
+"Vectors in kinematics":["A boat starts at (2, 1) km with velocity (3, 4) km/h. Where is it after 2 hours?","(8, 9)","(5, 5)","(6, 8)","(10, 10)"],
+"Graph theory: walks, trees, adjacency matrices":["A tree has 8 vertices. How many edges does it have?","7","8","9","16"],
+"Minimum spanning tree, Chinese postman, travelling salesman":["Which algorithm finds a minimum spanning tree?","Kruskal's algorithm","The nearest neighbour algorithm","Euler's method","Bayes' theorem"],
+"Summary statistics and presentation":["Data: 2, 4, 4, 5, 10. Which is true?","Mean 5, mode 4","Mean 4, mode 5","Median 5, mode 4","Mean 5, range 10"],
+"Correlation and linear regression":["The regression line of y on x is y = 2.5x + 10. Predict y when x = 4.","20","16.5","12.5","35"],
+"Spearman's rank correlation":["When would you use Spearman's rank instead of Pearson's r?","When the link is consistent but not a straight line, or the data are ranks","When the data lie on a perfect straight line","When there are only two points","When all the values are negative"],
+"Chi-squared tests":["How many degrees of freedom does a 3 × 4 contingency table have?","6","12","7","5"],
+"Poisson distribution":["X ~ Po(4). What is Var(X)?","4","2","16","0.25"],
+"Linear combinations of random variables":["X and Y are independent, Var(X) = 3 and Var(Y) = 5. Find Var(X − Y).","8","−2","2","15"],
+"Confidence intervals and t-tests":["When do you use a t-test rather than a z-test for a mean?","When the population variance is unknown","When the sample is very large","When the data aren't numbers","Always"],
+"Hypothesis testing (binomial, Poisson, correlation)":["The p-value is 0.08 and the significance level is 5%. What do you conclude?","Don't reject H₀: not enough evidence","Reject H₀","Accept H₁","The test doesn't work"],
+"Non-linear regression":["Which value tells you how well a non-linear model fits the data?","R², the coefficient of determination","The mean","The gradient","The median"],
+"Markov chains and transition matrices":["In a transition matrix, the probabilities of leaving one state add up to…","1","0","100","The number of states"],
+"Introduction to differentiation":["Differentiate f(x) = 4x³.","12x²","12x³","4x²","x⁴"],
+"Maximum, minimum and optimisation":["To find a maximum or minimum of f, which equation do you solve?","f′(x) = 0","f(x) = 0","f″(x) = 0","f′(x) = 1"],
+"Introduction to integration":["What is ∫ 6x² dx?","2x³ + c","12x + c","6x³ + c","3x³ + c"],
+"Trapezium rule and areas":["Use the trapezium rule with h = 1 and y-values 2, 4, 8. What is the estimated area?","9","14","7","18"],
+"Further differentiation rules":["Differentiate y = x²eˣ.","2xeˣ + x²eˣ","2xeˣ","x²eˣ","2x + eˣ"],
+"Second derivatives":["At a stationary point f″(x) > 0. What type of point is it?","A minimum","A maximum","A point of inflection","You can't tell"],
+"Differential equations and slope fields":["On the slope field for dy/dx = x, where are all the slopes flat?","Along the y-axis (x = 0)","Along the x-axis (y = 0)","Along y = x","Nowhere"],
+"Euler's method":["dy/dx = x + y with y(0) = 1. One step of Euler's method with h = 0.1 gives y(0.1) ≈ …","1.1","1.01","1.2","0.1"],
+"Coupled and second-order differential equations":["For dx/dt = Ax, both eigenvalues of A are negative. What happens to the solutions?","They head towards the origin","They grow without limit","They spiral outwards","They stay constant"]
+};
+
+const LIK=[["Not rated","--c0"],["I can't do this yet","--c1"],["I'm unsure","--c2"],["I'm OK with help","--c3"],["I'm fairly confident","--c4"],["I could teach it","--c5"]];
+/* How big each topic is.
+   IB: the official teaching hours for each topic area (IB subject guides, first assessment 2021), shared out across
+   its topics by size. Other courses publish no hours per topic, so sizes are our own estimate (to check with George).
+   L = big topic (about 3 units), S = short topic (1 unit); everything else is medium (2 units). */
+const IBH={ibaa:{SL:[19,21,25,27,28],HL:[39,32,51,33,55]},ibai:{SL:[16,31,18,36,19],HL:[29,42,46,52,41]}};
+/* GCSE: hours per topic from Pearson Edexcel 1MA1 two-year Higher scheme of work (225 h in all), each unit's hours shared across the topics it covers */
+const HOURS={gcse:{"Place value, ordering and negative numbers": 2, "Rounding, estimation and error intervals": 4, "The four operations, BIDMAS": 1.5, "Powers, roots and laws of indices": 2.5, "Factors, multiples, primes, HCF and LCM": 2.5, "Standard form": 2, "Surds": 2.5, "Simplifying and algebraic notation": 2, "Expanding and factorising": 2.5, "Substitution and using formulae": 1.5, "Rearranging formulae": 3.5, "Solving linear equations": 2, "Sequences and the nth term": 2.5, "nth term of quadratic sequences": 1.5, "Averages and range": 4, "Tables, bar charts, pie charts, frequency polygons": 2, "Scatter graphs and correlation": 2, "Time series": 1, "Fractions, decimals and percentages": 6.5, "Percentage change and reverse percentages": 4, "Recurring decimals to fractions": 1.5, "Simplifying and sharing in a ratio": 3, "Direct and inverse proportion": 6, "Angle facts and parallel lines": 2.5, "Angles in polygons": 2.5, "Properties of 2D shapes": 1, "Pythagoras' theorem": 2.5, "Right-angled trigonometry (SOHCAHTOA)": 3, "Exact trig values": 0.5, "Real-life graphs": 4, "Straight-line graphs y = mx + c": 8, "Quadratic, cubic and reciprocal graphs": 6, "Perimeter and area": 2, "Circles: circumference and area": 1.5, "Arcs and sectors": 1.5, "Plans and elevations": 1.5, "Volume and surface area of prisms and cylinders": 3, "Cones, spheres and pyramids": 2.5, "Upper and lower bounds calculations": 3, "Transformations": 4.5, "Negative and fractional enlargements": 1.5, "Constructions and loci": 4.5, "Bearings": 1.5, "Scale drawings and maps": 1, "Solving quadratics by factorising": 1.5, "Factorising quadratics when a ≠ 1": 1, "Quadratic formula and completing the square": 2, "Linear simultaneous equations": 2.5, "Linear inequalities": 3.5, "Quadratic inequalities": 2.5, "Probability basics and expected outcomes": 1.5, "Relative frequency": 1, "Sample spaces, sets and Venn diagrams": 2, "Tree diagrams": 2, "Conditional probability": 1.5, "Counting strategies (product rule)": 1, "Compound interest, growth and decay": 2.5, "Speed, density and pressure": 2.5, "Converting units and compound units": 1.5, "Best buys": 1.5, "Congruence and similarity": 3.5, "Similar areas and volumes": 2.5, "Exponential and trigonometric graphs": 5, "Graph transformations": 3, "Sine rule, cosine rule and ½ab sin C": 6, "3D Pythagoras and trigonometry": 3, "Sampling and data types": 4, "Cumulative frequency and box plots": 3, "Histograms": 3, "Simultaneous equations, linear and quadratic": 2.5, "Equation of a circle and tangents": 5.5, "Iteration": 2, "Circle theorems": 7, "Algebraic fractions": 3, "Algebraic proof": 2.5, "Vectors": 5, "Vector proof": 4, "Gradients and areas under graphs": 3, "Functions: composite and inverse": 2, "Proportion equations (y ∝ x², y ∝ 1/x)": 4}};
+const SIZE={
+gcse:{L:["Fractions, decimals and percentages","Powers, roots and laws of indices","Expanding and factorising","Solving linear equations","Straight-line graphs y = mx + c","Quadratic formula and completing the square","Simultaneous equations, linear and quadratic","Direct and inverse proportion","Right-angled trigonometry (SOHCAHTOA)","Sine rule, cosine rule and ½ab sin C","Circle theorems","Vectors","Transformations","Constructions and loci"],
+ S:["Place value, ordering and negative numbers","The four operations, BIDMAS","Standard form","Counting strategies (product rule)","Recurring decimals to fractions","Best buys","Plans and elevations","Bearings","Time series","Sampling and data types","Relative frequency","Iteration","Real-life graphs","Properties of 2D shapes","Exact trig values","Negative and fractional enlargements","Scale drawings and maps","Substitution and using formulae","Simplifying and algebraic notation"]},
+igcse:{L:["Algebraic manipulation","Equations","Graphs of functions","Differentiation","Functions","Circle theorems I","Similarity","Surface area and volume","Right-angled triangles","Non-right-angled triangles","Transformations","Vector geometry","Percentages"],
+ S:["Types of number","Ordering","The four operations","Using a calculator","Time","Money","Standard form","Estimation","Coordinates","Drawing linear graphs","Geometrical terms","Symmetry","Units of measure","Classifying statistical data","Magnitude of a vector","Exact trigonometric values","Parallel lines","Length and midpoint","Introduction to algebra","Introduction to probability","Rates"]},
+alevel:{L:["Graphs, functions and transformations","Trig graphs and equations","Compound and double angle formulae","Chain, product and quotient rules","Integration and area under a curve","Integration by substitution","Integration by parts","Differential equations (separating variables)","Arithmetic and geometric sequences and series","Normal distribution","Hypothesis testing: binomial","Forces and Newton's laws","Kinematics: SUVAT","Resolving forces and inclined planes","Projectiles","Moments"],
+ S:["Indices and surds","Straight lines","Sigma notation and recurrence relations","Change of sign and iteration","Trapezium rule","Newton-Raphson","Modelling, quantities and units","Sampling and the large data set"]},
+ibaa:{L:["Exponents and logarithms","Complex numbers: Cartesian, polar, Euler form","Proof by induction, contradiction, counterexample","Functions, domain, range, inverse","Transformations of graphs","Trig identities, double angle formulae","Solving trig equations","Vectors and the scalar product","Vector equations of lines","Equations of planes, intersections","Normal distribution and standardisation","Probability, Venn and tree diagrams","Chain, product and quotient rules","Integration and definite integrals","Integration by parts, further integration","Differential equations, Euler's method, slope fields","Stationary points, second derivative, optimisation"],
+ S:["Standard form","Approximation and errors","Simple deductive proof","Equations of straight lines","Angles of elevation and bearings","Sampling and data collection","Sum and product of roots","Odd, even and self-inverse functions","Systems of linear equations","Tangents and normals"]},
+ibai:{L:["Financial maths: interest, annuities, amortisation","Matrices","Eigenvalues and eigenvectors","Exponential and sinusoidal models","Trigonometry in triangles, sine and cosine rules","Voronoi diagrams","Vectors, scalar and vector product","Graph theory: walks, trees, adjacency matrices","Minimum spanning tree, Chinese postman, travelling salesman","Correlation and linear regression","Chi-squared tests","Normal distribution","Confidence intervals and t-tests","Hypothesis testing (binomial, Poisson, correlation)","Markov chains and transition matrices","Differential equations and slope fields","Coupled and second-order differential equations"],
+ S:["Standard form","Approximation and errors","Distance and midpoint in 3D","Perpendicular bisectors","Sampling and data collection","Euler's method","Laws of logarithms","Graphing with technology","Direct and inverse variation"]}};
+/* How each rating shapes the plan, for a medium-sized topic: [sessions, length as a share of a full session].
+   A topic's total time is this times its size factor, so differentiation gets far more than standard form. */
+const RULE={0:[2,1],1:[4,1],2:[3,1],3:[2,1],4:[1,.5],5:[1,.34]};
+const REVIEW=.34;                                   /* topics already covered get short check-ups */
+const r5=m=>Math.round(m/5)*5;
+const minsFor=(c,review,f=1,p=S.profile)=>Math.max(10,r5(p.len*(review?REVIEW*Math.min(f,1.5):RULE[c][0]*RULE[c][1]*f)));   /* total minutes a topic needs */
+/* What to do in each kind of session. Based on: Dunlosky et al. 2013 (practice testing and spaced practice work best;
+   rereading and highlighting don't), Rohrer et al. 2020 (mixing maths topics in practice: 61% vs 38% on a delayed test),
+   worked-example research (study a worked example before solving when a topic is new or shaky). */
+const KIND={
+learn:{name:"Learn it again",why:"Worked examples first, because this topic is new or shaky.",steps:["Find a worked example in your notes, textbook or a video. Go through it and say why each step works.","Cover it and do the same question yourself. Check it.","Do 4 to 6 questions that get harder. Check each answer as soon as you finish it.","Write any mistake, and the fix, in this topic's note."]},
+practise:{name:"Recall, then practise",why:"Pulling it from memory first makes it stick better than rereading.",steps:["Before opening anything, spend 3 minutes writing down everything you remember: formulas, methods, a typical question.","Check against your notes and fill in the gaps.","Do questions without looking at your notes. Check each one straight away.","Write any mistake, and the fix, in this topic's note."]},
+exam:{name:"Exam-style questions",why:"Real exam questions, closed book, to test what you can really do.",steps:["Do 2 to 4 past exam questions on this topic, closed book, about 1 minute per mark.","Mark them with the mark scheme. Where did the marks go?","Redo anything you got wrong without looking."]},
+quiz:{name:"Quick check-up",why:"A short test so a topic you know doesn't fade.",steps:["Do 2 or 3 exam questions from memory, no notes.","Mark them. If one goes wrong, lower your rating when you tap Done, so it comes back."]},
+mixed:{name:"Mixed practice",why:"Mixing topics trains you to spot which method a question needs, as in the real exam.",steps:["Do questions on these topics in a mixed order, not one topic at a time. For each one, first decide which method it needs.","No notes. Check each answer straight away.","Lower the rating of any topic that went wrong."]},
+paper:{name:"Timed past paper",why:"Exam practice under real conditions.",steps:["Do a past paper, or one section of it, in exam conditions: timed, no notes, calculator only if allowed.","Mark it with the mark scheme.","List every lost mark and which topic it came from.","Lower the rating of those topics so the plan gives them more time."]}};
+const howHTML=k=>`<details class="how"><summary>How to do this session</summary><p class="small mute">${KIND[k].why}</p><ol class="small">${KIND[k].steps.map(x=>`<li>${x}</li>`).join("")}</ol></details>`;
+/* Spacing: gaps between sessions on the same topic grow (2, 3, 5, 7 days), but shrink when the exam is close */
+const GAPS=[2,3,5,7];
+const PAPER=90;                                     /* a timed past paper, capped at the day's study time */
+const ETYPES={mock:"Mock exam",final:"Final exam",topic:"Topic test"};
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+
+/* ---------- Storage (records carry id, updatedAt, deletedAt like the suite's data model) ---------- */
+const KEY="revision-organiser.v1";
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const now=()=>new Date().toISOString();
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const today=()=>ymd(new Date());
+const fmt=(s,o={weekday:"short",day:"numeric",month:"short"})=>parse(s).toLocaleDateString(undefined,o);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const blank=()=>({version:1,checks:{},hist:[],profile:null,topics:{},exams:[],sessions:[],busy:[],joined:null,teach:{classes:[]},pins:[],skips:[],setupDone:false,wiz:0});
+let S;let mem=null;
+function load(){try{const r=localStorage.getItem(KEY);S=r?JSON.parse(r):blank()}catch(e){S=mem||blank()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){mem=S}}
+load();
+S.busy=S.busy||[];S.teach=S.teach||{classes:[]};S.joined=S.joined||null;S.pins=S.pins||[];S.skips=S.skips||[];
+if(!S.hist){S.hist=Object.entries(S.topics).filter(([k,t])=>t.ratedAt&&(t.conf||t.nt)).map(([k,t])=>({d:t.ratedAt,k,c:t.nt?-1:t.conf}))}
+if(S.setupDone===undefined)S.setupDone=!!S.profile;S.wiz=S.wiz||0;
+
+/* ---------- Course helpers ---------- */
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function topicsFor(p){if(!p)return[];const c=COURSES[p.course],out=[];const hi=p.level===c.levels[c.levels.length-1]&&c.levels.length>1;
+ const sz=SIZE[p.course]||{L:[],S:[]};
+ for(const[a,list]of Object.entries(c.areas))for(const raw of list){const only=raw.endsWith("*");if(only&&!hi)continue;const name=raw.replace(/\*$/,"");
+  out.push({key:p.course+":"+slug(name),name,area:a,only,size:sz.L.includes(name)?3:sz.S.includes(name)?1:2})}
+ const areas=Object.keys(c.areas),H=IBH[p.course]?.[p.level];
+ const HR=HOURS[p.course];
+ for(const t of out){if(H){const ai=areas.indexOf(t.area),tot=out.filter(x=>x.area===t.area).reduce((a,x)=>a+x.size,0);t.w=H[ai]*t.size/tot}else if(HR&&HR[t.name])t.w=HR[t.name];else t.w=t.size}
+ const mean=out.reduce((a,t)=>a+t.w,0)/(out.length||1);
+ for(const t of out)t.f=Math.min(2.5,Math.max(.4,t.w/mean));
+ return out}
+let TC={};const T=()=>{const p=S.profile;if(!p)return[];const k=p.course+"|"+p.level;return TC[k]||(TC[k]=topicsFor(p))};
+const topicOf=k=>T().find(t=>t.key===k);
+const sizeTag=t=>t.f>=1.35?"Big topic":t.f<=.7?"Short topic":"";
+const conf=k=>S.topics[k]?.conf||0;
+const nt=k=>!!S.topics[k]?.nt;                       /* "not taught yet": left out of the plan until rated */
+function rate(k,v){const t=S.topics[k]||(S.topics[k]={id:uid(),conf:0});if(v<0){t.nt=true;t.conf=0}else{t.nt=false;t.conf=v}t.ratedAt=today();t.updatedAt=now();S.hist=S.hist||[];S.hist=S.hist.filter(h=>!(h.k===k&&h.d===today()));S.hist.push({d:today(),k,c:v});save()}
+const NTBG="repeating-linear-gradient(45deg,var(--ntc) 0 2px,transparent 2px 6px)";
+const swatch=k=>nt(k)?NTBG:`var(${LIK[conf(k)][1]})`;
+const liveExams=()=>S.exams.filter(e=>!e.deletedAt).sort((a,b)=>a.date.localeCompare(b.date));
+const inScope=(e,k)=>e.scope==="all"||(e.topics||[]).includes(k);
+const doneSince=(k,d)=>S.sessions.filter(s=>!s.deletedAt&&s.topic===k&&(!d||s.date>=d)).length;
+const lastDone=k=>S.sessions.filter(s=>!s.deletedAt&&s.topic===k).map(s=>s.date).sort().pop();
+/* Confidence fades: a topic rated 4 or 5 comes back for a check-up after this many days without practice */
+const FADE={4:21,5:35};
+const faded=k=>{const c=conf(k);if(c<4)return false;const a=[S.topics[k]?.ratedAt,lastDone(k)].filter(Boolean).sort().pop();return!!a&&diff(a,today())>=FADE[c]};
+const liveBusy=()=>S.busy.filter(b=>!b.deletedAt).sort((a,b)=>a.from.localeCompare(b.from));
+const busyOn=d=>liveBusy().find(b=>d>=b.from&&d<=b.to);
+/* Codes shared between teacher and students: plain text, so they travel by email, Teams or WhatsApp */
+const enc=o=>"RV1."+btoa(unescape(encodeURIComponent(JSON.stringify(o))))+".";   /* ends with a dot so codes can be picked out of an email */
+const decAll=t=>[...String(t).matchAll(/RV1\.([A-Za-z0-9+/=\s]+?)\./g)].map(m=>{try{return JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s+/g,"")))))}catch(e){return null}}).filter(Boolean);
+
+/* ---------- The planner ----------
+   Each topic needs a number of sessions, and each session a length, both set by its 1–5 rating
+   (see RULE). Sessions done since the topic was last rated count off. Each study day is filled with
+   minutes: weakest topics first, sooner exams first, never the same topic two days running.
+   The last study day before a mock or final starts with a timed past paper. */
+function buildPlan(p=S.profile){
+ const empty={days:[],short:0,need:0,avail:0,unplanned:[]};if(!p)return empty;
+ const ex=liveExams().filter(e=>e.date>=today());if(!ex.length)return empty;
+ const topics=T(),need={},last={},planned={},rev={},cnt={};
+ const len=p.len;
+ for(const t of topics){const r=S.topics[t.key],c=conf(t.key);rev[t.key]=minsFor(c,true,t.f,p);
+  const done=S.sessions.filter(x=>!x.deletedAt&&x.topic===t.key&&(!r?.ratedAt||x.date>=r.ratedAt)).reduce((a,x)=>a+(x.mins||len),0);
+  need[t.key]=Math.max(faded(t.key)?rev[t.key]:0,minsFor(c,false,t.f,p)-done);cnt[t.key]=S.sessions.filter(x=>!x.deletedAt&&x.topic===t.key&&(!r?.ratedAt||x.date>=r.ratedAt)).length;last[t.key]=lastDone(t.key);planned[t.key]=0}
+ const inAny=t=>!nt(t.key)&&ex.some(e=>inScope(e,t.key));
+ const totalNeed=topics.filter(inAny).reduce((a,t)=>a+need[t.key],0);
+ const pins=S.pins.filter(x=>!x.deletedAt&&x.date>=today()&&!(busyOn(x.date)&&!busyOn(x.date).mins));for(const x of pins)if(need[x.topic]!==undefined)need[x.topic]-=x.mins;
+ const skip=new Set(S.skips.filter(x=>x.date>=today()).map(x=>x.topic+"|"+x.date));
+ const end=ex[ex.length-1].date,days=[],paperDays=new Set();let avail=0;
+ for(const e of ex){if(e.type==="topic")continue;for(const back of[1,8]){if(back===8&&diff(today(),e.date)<12)continue;let d=addD(e.date,-back);for(let i=0;i<6&&d>=today();i++,d=addD(d,-1)){if(minsOn(d,p)>=30){paperDays.add(d+"|"+e.id);break}}}}
+ for(let d=today();d<=end;d=addD(d,1)){
+  const exToday=ex.filter(e=>e.date===d),upcoming=ex.filter(e=>e.date>d),bz=busyOn(d),day={date:d,exams:exToday,items:[],busy:bz&&(bz.from===d||d===today())?bz:null};
+  let free=minsOn(d,p);
+  if(d===today())free-=S.sessions.filter(x=>!x.deletedAt&&x.date===d).reduce((a,x)=>a+(x.mins||len),0);
+  free=Math.max(0,free);avail+=free;
+  for(const e of upcoming)if(paperDays.has(d+"|"+e.id)&&free>=20){const m=Math.min(PAPER,free);day.items.push({paper:e,mins:m,kind:"paper"});free-=m}
+  for(const x of pins.filter(x=>x.date===d&&!(bz&&!bz.mins))){const t=topicOf(x.topic);if(!t)continue;day.items.push({topic:t.key,name:t.name,area:t.area,mins:x.mins,pinned:true,kind:kindOf(conf(t.key),cnt[t.key],need[t.key]<=0,false)});free-=x.mins;planned[t.key]+=x.mins;last[t.key]=d;cnt[t.key]++}
+  free=Math.max(0,free);
+  while(free>=10){
+   let best=null,bs=-1e9,bm=0;
+   for(const t of topics){if(nt(t.key)||skip.has(t.key+"|"+d)||day.items.some(x=>x.topic===t.key))continue;
+    const scopeEx=upcoming.filter(e=>inScope(e,t.key));if(!scopeEx.length)continue;
+    const c=conf(t.key),review=need[t.key]<=0;
+    let m=review?rev[t.key]:Math.max(10,Math.min(len,Math.ceil(need[t.key]/5)*5));
+    if(m>free){if(review||(cnt[t.key]===0&&c<=2&&need[t.key]>=len)||free<15)continue;m=free}   /* a first "learn" session needs a full slot */
+    let sc=(review?0:need[t.key]/len*10)+(6-(c||2))*3+Math.max(0,30-diff(d,scopeEx[0].date))/2;
+    if(review)sc-=40+c*6;                              /* covered already: light review only */
+    if(last[t.key]){const g=Math.max(1,Math.min(GAPS[Math.min(cnt[t.key],3)],Math.round(diff(d,scopeEx[0].date)/4)));if(diff(last[t.key],d)<g)sc-=60}   /* spacing */
+    if(sc>bs){bs=sc;best=t;bm=m}}
+   if(!best)break;
+   const review=need[best.key]<=0;
+   const smallM=t=>need[t.key]<=0?rev[t.key]:conf(t.key)>=4&&need[t.key]<=15?Math.max(10,Math.ceil(need[t.key]/5)*5):0;
+   if(smallM(best)){                                   /* short sessions on confident topics are mixed together */
+    const ex0=day.items.find(x=>x.mixed);
+    if(ex0&&ex0.mixed.length<6&&ex0.mins+smallM(best)<=Math.round(len*1.5)){const sm=smallM(best);if(need[best.key]>0){planned[best.key]+=need[best.key];need[best.key]=0}ex0.mixed.push(best.key);ex0.names.push(best.name);ex0.mins+=sm;free-=sm;last[best.key]=d;cnt[best.key]++;continue}
+    const group=[best],cap=Math.min(free,Math.round(len*1.5));let mm=smallM(best);
+    for(const pass of[0,1])for(const t of topics){if(group.length>=6)break;if(!pass&&group.some(g=>g.area===t.area))continue;const sm=smallM(t);if(!sm||group.includes(t)||nt(t.key)||skip.has(t.key+"|"+d)||day.items.some(x=>x.topic===t.key||x.mixed?.includes(t.key)))continue;
+     if(!upcoming.some(e=>inScope(e,t.key)))continue;if(last[t.key]&&diff(last[t.key],d)<GAPS[Math.min(cnt[t.key],3)])continue;if(mm+sm>cap)continue;group.push(t);mm+=sm}
+    if(group.length>1){day.items.push({mixed:group.map(t=>t.key),names:group.map(t=>t.name),mins:mm,kind:"mixed"});free-=mm;
+     group.forEach(t=>{if(need[t.key]>0){planned[t.key]+=need[t.key];need[t.key]=0}last[t.key]=d;cnt[t.key]++});continue}}
+   day.items.push({topic:best.key,name:best.name,area:best.area,review,mins:bm,kind:kindOf(conf(best.key),cnt[best.key],review,need[best.key]-bm<=0)});free-=bm;
+   if(!review){need[best.key]-=bm;planned[best.key]+=bm}last[best.key]=d;cnt[best.key]++}
+  if(day.items.length||exToday.length||day.busy)days.push(day)}
+ const unplanned=topics.filter(t=>inAny(t)&&need[t.key]>0).map(t=>({t,left:need[t.key],none:planned[t.key]===0})).sort((a,b)=>b.left-a.left);
+ const short=unplanned.reduce((a,x)=>a+x.left,0);
+ return{days,need:totalNeed,avail,short,unplanned};
+}
+/* Session kind: worked examples first for shaky topics, then recall practice, ending with exam questions */
+function kindOf(c,n,review,last){if(review)return"quiz";if(c>=4)return"exam";if(c===3)return n===0?"practise":"exam";if(n===0)return"learn";return last?"exam":"practise"}
+function minsOn(d,p=S.profile){const dow=(parse(d).getDay()+6)%7,n=p.week[dow]||0,bz=busyOn(d);return bz?Math.min(bz.mins||0,n):n}
+const nextFree=d=>{for(let i=0;i<60;i++){d=addD(d,1);if(minsOn(d)>0)return d}return addD(d,1)};
+/* When time runs short: what is left out, and what would help */
+function shortHTML(pl){if(!pl.short)return"";const p=S.profile,u=pl.unplanned,none=u.filter(x=>x.none),part=u.filter(x=>!x.none);
+ const studyDays=pl.days.filter(d=>d.items.length).length||1;
+ const tryP=w=>buildPlan({...p,week:w});
+ const plus=p.week.map(m=>m?Math.min(180,m+15):0),plusR=tryP(plus);
+ const wk=p.week.map((m,i)=>i>=5?Math.max(m,60):m),wkR=wk.join()!==p.week.join()?tryP(wk):null;
+ const perDay=Math.ceil(pl.short/studyDays/5)*5;
+ const opt=(r,label,key)=>`<div class="sess"><div class="grow">${label}<br><span class="small mute">${r.short?`Leaves ${hrs(r.short)} still to fit`:"Everything fits"}</span></div><button data-apply="${key}">Do this</button></div>`;
+ const list=xs=>xs.slice(0,15).map(x=>`<li>${esc(x.t.name)} <span class="mute small">(${hrs(x.left)} missing)</span></li>`).join("")+(xs.length>15?`<li class="mute">and ${xs.length-15} more</li>`:"");
+ return`<div class="card warn"><strong>Not enough time for everything.</strong> Your topics need about ${hrs(pl.need)} and you have about ${hrs(pl.avail)}, so ${hrs(pl.short)} doesn't fit. The weakest topics come first.
+ ${none.length?`<details open><summary>Not planned at all (${none.length} topics)</summary><ul class="small">${list(none)}</ul></details>`:""}
+ ${part.length?`<details><summary>Only partly planned (${part.length} topics)</summary><ul class="small">${list(part)}</ul></details>`:""}
+ <h3>What would help</h3>
+ ${opt(plusR,"Add 15 minutes on each day you already study","plus15")}
+ ${wkR?opt(wkR,"Study at least an hour on Saturday and Sunday","weekend"):""}
+ <ul class="small" style="margin-top:8px"><li>On average you'd need about ${perDay} more minutes on each study day to fit everything.</li>
+ <li>Mark topics you haven't been taught as <strong>Not taught yet</strong>, so the plan doesn't spend time on them.</li>
+ <li>Ask your teacher which topics matter most for each exam, and set topic tests to cover only those.</li>
+ <li>Move a day off if it isn't really a day off.</li></ul></div>`}
+const hrs=m=>{m=Math.round(m/5)*5;if(m<60)return m+" min";const h=Math.floor(m/60),r=m%60;return h+" h"+(r?" "+r+" min":"")};
+const SHORTLIK=["","Can't yet","Unsure","OK with help","Confident","Could teach"];
+const ruleTable=()=>{const ts=T(),bigs=ts.filter(t=>t.f>=1.35),smalls=ts.filter(t=>t.f<=.7),big=bigs.find(t=>/ifferentiation|Chain, product/.test(t.name))||bigs.sort((a,b)=>b.f-a.f)[0],small=smalls.find(t=>t.name==="Standard form")||smalls.sort((a,b)=>a.f-b.f)[0];
+ return`<table class="rules"><tr><th>Rating</th><th>Medium</th>${big?`<th>Big</th>`:""}${small?`<th>Short</th>`:""}</tr>${[1,2,3,4,5].map(c=>`<tr><td><span class="dot" style="--k:var(${LIK[c][1]});display:inline-block;vertical-align:-2px"></span> ${c} <span class="small">${SHORTLIK[c]}</span></td><td>${hrs(minsFor(c))}</td>${big?`<td>${hrs(minsFor(c,false,big.f))}</td>`:""}${small?`<td>${hrs(minsFor(c,false,small.f))}</td>`:""}</tr>`).join("")}</table>
+ <p class="small mute">Times are the total revision before your exams, split into sessions of up to ${S.profile.len} minutes.${big&&small?` For example, ${esc(big.name)} is a big topic and ${esc(small.name)} is a short one.`:""} ${IBH[S.profile.course]?"Topic sizes follow the IB's recommended teaching hours for each topic area.":HOURS[S.profile.course]?"Topic sizes follow the teaching hours in Pearson Edexcel's GCSE scheme of work.":"Topic sizes are estimates of how long each topic takes to teach."}
+ Topics rated 4 come back for a check-up after ${FADE[4]/7} weeks without practice, and topics rated 5 after ${FADE[5]/7} weeks. Topics you haven't rated get ${hrs(minsFor(0))} (medium topic) until you rate them.</p>`};
+
+/* ---------- Views ---------- */
+const app=document.getElementById("app"),tabs=document.getElementById("tabs"),layer=document.getElementById("layer");
+const ICON={tips:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',today:'<path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/>',topics:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',exams:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/>',plan:'<path d="M4 6h16M4 12h10M4 18h13"/>',setup:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const NAMES={today:"Today",topics:"Topics",plan:"Plan",tips:"Tips",exams:"Exams",setup:"Me"};
+function nav(v){tabs.hidden=!S.setupDone;tabs.innerHTML=Object.keys(NAMES).map(k=>`<a href="#${k}" ${k===v?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICON[k]}</svg>${NAMES[k]}</a>`).join("")}
+function route(){S.checks=S.checks||{};let v=location.hash.slice(1);if(!S.setupDone&&v!=="teacher")v="start";else if(!NAMES[v]&&v!=="teacher"&&v!=="check")v="today";if(v!=="check"&&QZ&&(QZ.done||QZ.i>=QZ.keys.length))QZ=null;nav(v);app.innerHTML=VIEW[v]();window.scrollTo(0,0)}
+const likButtons=(k,c,noNt)=>{const n0=!noNt&&nt(k);return`<div class="lik" role="group" aria-label="Confidence">${[1,2,3,4,5].map(n=>`<button data-rate="${esc(k)}" data-v="${n}" aria-pressed="${!n0&&c===n}" style="--k:var(${LIK[n][1]});--kt:var(--t${n})" title="${LIK[n][0]}">${n}</button>`).join("")}${noNt?"":`<button class="ntb" data-rate="${esc(k)}" data-v="-1" aria-pressed="${n0}" style="--k:var(--c0)">Not taught yet</button>`}</div><div class="likcap"><span>1 can't do it yet</span><span>5 could teach it</span></div>`};
+function mapHTML(list){const byA={};for(const t of list)(byA[t.area]=byA[t.area]||[]).push(t);
+ return Object.entries(byA).map(([a,ts])=>`<div class="area-lbl">${esc(a)}</div><div class="map">${ts.map(t=>`<i style="background:${swatch(t.key)}" title="${esc(t.name)}: ${nt(t.key)?"Not taught yet":LIK[conf(t.key)][0]}"></i>`).join("")}</div>`).join("")}
+const legend=()=>`<div class="legend">${LIK.map((l,i)=>`<span style="--k:var(${l[1]})">${i?i+" ":""}${l[0]}</span>`).join("")}<span style="--k:${NTBG}">Not taught yet</span></div>`;
+function barHTML(list){const n=list.length||1,cnt=[0,0,0,0,0,0];list.forEach(t=>cnt[conf(t.key)]++);return`<div class="bar" role="img" aria-label="Confidence spread">${[1,2,3,4,5].map(i=>`<span style="width:${cnt[i]/n*100}%;background:var(${LIK[i][1]})"></span>`).join("")}</div>`}
+
+const VIEW={
+today(){const p=S.profile,ts=T(),ex=liveExams().filter(e=>e.date>=today()),next=ex[0],plan=buildPlan();
+ const td=plan.days.find(d=>d.date===today());const doneToday=S.sessions.filter(s=>!s.deletedAt&&s.date===today());
+ const sure=ts.filter(t=>conf(t.key)>=4).length,unr=ts.filter(t=>!conf(t.key)&&!nt(t.key)).length,ntc=ts.filter(t=>nt(t.key)).length;
+ const tm=(td?.items||[]).reduce((a,i)=>a+i.mins,0),dn=Math.max(0,diff(today(),next?.date||today()));const stk=streak(),dm=doneToday.reduce((a,s)=>a+(+s.mins||0),0),pool=poolSet(),unchk=ts.filter(t=>!S.checks[t.key]&&!nt(t.key)&&inPool(t.key,pool)).length,tt0=topicTests()[0];
+ return`${next?`<section class="hero"><svg class="deco" viewBox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="120" r="80" fill="#ffc83d" opacity=".9"/><circle cx="60" cy="150" r="36" fill="#ff6a4d"/><rect x="128" y="20" width="46" height="46" rx="12" fill="#fff" opacity=".25" transform="rotate(18 151 43)"/></svg>
+ <div><div class="lead">Next exam</div><h1>${esc(next.name)}</h1><p>${ETYPES[next.type]} · ${fmt(next.date,{weekday:"long",day:"numeric",month:"long"})}</p></div>
+ <div class="num"><b>${dn}</b><span>${dn===1?"day":"days"} to go</span></div>
+ <div class="chips">${td&&td.items.length?`<span class="chip">Today: ${td.items.length} session${td.items.length>1?"s":""}, ${hrs(tm)}</span>`:`<span class="chip">Nothing planned today</span>`}${stk?`<span class="chip">${FLAME} ${stk} day${stk>1?"s":""} in a row</span>`:""}${ex.slice(1,3).map(e=>`<span class="chip">${esc(e.name)} in ${diff(today(),e.date)} days</span>`).join("")}</div></section>`
+ :`<h1>Hello!</h1><div class="card empty"><p>Add the dates of your mocks, finals or topic tests and your revision plan appears here.</p><a href="#exams"><button class="pri">Add an exam</button></a></div>`}
+ <div class="todayhead"><h2>Today's revision</h2>${dm+tm?`<div class="ring" role="img" aria-label="${dm} of ${dm+tm} minutes done today">${ringSVG(dm,dm+tm)}<span>${dm}<small>of ${dm+tm} min</small></span></div>`:""}</div><div class="card">${td&&td.items.length?td.items.map(sessHTML).join(""):`<p class="mute">${busyOn(today())?`Day off today: ${esc(busyOn(today()).label||"no revision planned")}. Enjoy it.`:next?"Nothing planned today. Rest is part of revision too.":"Your plan appears here once you add an exam."}</p>`}
+ ${doneToday.length?`<p class="small mute">Done today: ${doneToday.map(s=>esc(nameOf(s.topic))).join(", ")}</p>`:""}</div>
+ ${unchk?`<a href="#check" class="card ccard">${ICK}<span><strong>Quick check</strong><br><span class="small">${tt0&&tt0===upEx()[0]?`Get ready for ${esc(tt0.name)}: questions on just its topics.`:unchk===ts.length?"Answer 10 quick questions, rate yourself, and your plan adapts to what you know.":unchk+" topics not checked yet. 10 questions, about 5 minutes."}</span></span><span class="arr" aria-hidden="true">›</span></a>`:""}
+ <a href="#tips" class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--sun);color:#141833"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#141833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg><span><strong>Revision tips</strong><br><span class="small">How to revise, a sample revision day, and exam-day advice</span></span></a>
+ <h2>Your progress</h2><div class="card">${progressHTML()}</div>
+ <h2>Your syllabus map</h2><div class="card"><p class="small mute">${esc(COURSES[p.course].name)}, ${esc(p.level)}. ${sure} of ${ts.length} topics feel confident${unr?`, ${unr} not rated yet`:""}${ntc?`, ${ntc} not taught yet`:""}.</p>${barHTML(ts)}${mapHTML(ts)}${legend()}
+ ${unr?`<p><a href="#topics"><button>Rate my topics</button></a></p>`:""}</div>`},
+topics(){const ts=T(),byA={};for(const t of ts)(byA[t.area]=byA[t.area]||[]).push(t);
+ return`<h1>How confident are you?</h1><p class="mute">Rate each topic from 1 to 5. Not sure what a topic is? Each one has an example question under it.</p><a href="#check" class="card ccard">${ICK}<span><strong>Not sure how to rate?</strong><br><span class="small">Take the quick check: answer one question per topic, then rate yourself.</span></span></a><details class="card"><summary>How your ratings change the plan</summary>${ruleTable()}</details>${barHTML(ts)}
+ ${Object.entries(byA).map(([a,list])=>`<details class="card" ${list.some(t=>!conf(t.key))?"open":""}><summary>${esc(a)} <span class="mute small">&nbsp;${list.filter(t=>conf(t.key)).length}/${list.length} rated</span></summary>
+ ${list.map(t=>{const r=S.topics[t.key];return`<div class="topic"><div class="tname"><span>${esc(t.name)}</span><span>${sizeTag(t)?`<span class="tag">${sizeTag(t)}</span> `:""}${faded(t.key)?'<span class="tag" style="color:var(--pen);border-color:var(--pen)">Due a check-up</span> ':""}${t.only?`<span class="tag">${esc(COURSES[S.profile.course].levels.at(-1))} only</span>`:""}</span></div>${egOf(t.key)?`<span class="eg">e.g. ${esc(egOf(t.key))}</span>`:""}${likButtons(t.key,conf(t.key))}
+ <div class="small mute" style="margin-top:4px">${!nt(t.key)&&conf(t.key)?"About "+hrs(minsFor(conf(t.key),false,t.f))+" of revision · ":""}${r?.ratedAt?(r.nt?"Marked not taught ":"Rated ")+fmt(r.ratedAt):""}${lastDone(t.key)?" · last revised "+fmt(lastDone(t.key)):""} <button class="link" data-try="${esc(t.key)}">Try the question</button><button class="link" data-note="${esc(t.key)}">${r?.note?"Edit note":"Add note"}</button></div>${r?.note?`<p class="small" style="margin:4px 0;white-space:pre-wrap">${esc(r.note)}</p>`:""}</div>`}).join("")}</details>`).join("")}`},
+exams(){const ex=liveExams();
+ return`<h1>Your exams</h1><p class="mute">Add every mock, final exam and topic test. A topic test only covers the topics you tick.</p>
+ <div class="card">${ex.length?ex.map(e=>`<div class="sess"><span class="dot" style="--k:var(${e.date<today()?"--c0":"--pen"})"></span><div class="grow"><strong>${esc(e.name)}</strong><br><span class="small mute">${ETYPES[e.type]} · ${fmt(e.date,{weekday:"short",day:"numeric",month:"short",year:"numeric"})} · ${e.scope==="all"?"whole course":(e.topics||[]).length+" topics"}${e.date<today()?" · finished":""}${e.classId?" · from your teacher":""}</span></div><button data-edit="${e.id}">Edit</button></div>`).join(""):`<p class="mute">No exams yet.</p>`}</div>
+ <button class="pri" data-edit="new">Add an exam</button>`},
+plan(){const p=S.profile,pl=buildPlan();
+ if(!pl.days.length)return`<h1>Your revision plan</h1><div class="card empty"><p>Add an upcoming exam and the days you can study, and your plan appears here.</p><a href="#exams"><button class="pri">Add an exam</button></a></div>`;
+ return`<h1>Your revision plan</h1>
+ <p class="mute">You have about ${hrs(pl.avail)} of study time before your last exam, and your topics need about ${hrs(pl.need)}. The plan changes as you rate topics and tick sessions off, so a missed day just moves things along.</p>
+ ${shortHTML(pl)}
+ <details class="card"><summary>How your ratings change the plan</summary><p class="small">The more confident you are, the less time a topic gets. Bigger topics get more time than short ones.</p>${ruleTable()}</details>
+ <details class="card"><summary>Why your plan looks like this</summary><div class="small">
+ <p><strong>Test yourself, don't reread.</strong> Answering questions from memory is one of the two best-proven ways to learn. Rereading notes and highlighting are among the weakest. Every session is built around doing questions.</p>
+ <p><strong>Spread it out.</strong> Coming back to a topic after a gap beats one long session. Gaps grow from 2 days to a week, and shrink as the exam gets close.</p>
+ <p><strong>Mix topics.</strong> In the real exam nobody tells you which method to use. Topics you're confident with come back together in mixed practice. In one classroom study, students who practised this way scored 61% on a test a month later, against 38% for students who practised one topic at a time.</p>
+ <p><strong>Worked examples first when a topic is shaky,</strong> then recall practice, then exam questions.</p>
+ <p><strong>Past papers</strong> a week before and the day before each mock or final, to practise timing and find weak spots.</p>
+ <p class="mute">Sources: <a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky et al. 2013</a>, <a href="https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf">Rohrer and Hartwig on spaced and mixed maths practice</a>.</p></div></details>
+ ${weeksOf(pl).map(w=>`<div class="weekhead"><h2>${w.start<=today()?"This week":"Week of "+fmt(w.start,{day:"numeric",month:"short"})}</h2><span class="chip">${hrs(w.mins)} planned</span><button class="pri" data-pdf="${w.start}">Download PDF</button></div><div class="card">${w.days.map(planDay).join("")}</div>`).join("")}`},
+setup(){const p=S.profile||{course:pendingClass?.c||"",level:pendingClass?.l||"",week:[30,30,30,30,30,60,60],len:30};const first=!S.profile;
+ return`<h1>${first?"Let's set up your revision":"Your course and study time"}</h1>${first?`<p class="mute">Three quick steps: your course, when you can study, then your exams. Everything stays on this device.</p>`:""}
+ <form id="setupf" class="card"><label for="course">Course</label><select id="course" required><option value="">Choose your course</option>${Object.entries(COURSES).map(([k,c])=>`<option value="${k}" ${p.course===k?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+ <p class="small mute" id="boards">${p.course?esc(COURSES[p.course].boards):""}</p>
+ <label for="level">Tier or level</label><select id="level">${p.course?COURSES[p.course].levels.map(l=>`<option ${p.level===l?"selected":""}>${esc(l)}</option>`).join(""):""}</select>
+ <label>Minutes you can revise each day</label><div class="weekgrid">${DAYS.map((d,i)=>`<label>${d}<select data-day="${i}">${[0,15,30,45,60,75,90,105,120,135,150,165,180].map(m=>`<option ${p.week[i]===m?"selected":""}>${m}</option>`).join("")}</select></label>`).join("")}</div>
+ <label for="len">Length of one revision session</label><select id="len">${[20,25,30,45,60].map(m=>`<option value="${m}" ${p.len===m?"selected":""}>${m} minutes</option>`).join("")}</select><p class="small" id="timesum" aria-live="polite">${S.profile&&S.profile.course?timeSum():""}</p>
+ <p><button class="pri" type="submit">${first?(pendingClass?"Start revising":"Next: add my exams"):"Save"}</button></p></form>
+ ${first?firstExtras():meExtras()}${first?"":`<h2>Backup</h2><div class="card"><p class="small mute">Your data lives only on this device. Copy a backup to keep it safe or move it to another device.</p><div class="row"><button id="bk">Copy backup</button><button id="rs">Restore from backup</button><button id="dl">Download backup file</button></div></div>
+ <h2>Guided set-up</h2><div class="card"><p class="small mute">Go through the quick set-up again. Your ratings and exams are kept.</p><button id="rerun">Run the quick set-up again</button></div>
+ <h2>Start again</h2><div class="card"><p class="small mute">Deletes your ratings, exams and plan on this device.</p><button id="wipe">Delete everything</button></div>`}
+ <p class="small mute">Topic lists follow the official syllabuses as of December 2026. Tell your teacher if something's missing.</p>`}};
+const planDay=d=>`<div class="day${d.date===today()?" is-today":""}"><h3>${d.date===today()?"Today":fmt(d.date)}</h3><div>${d.busy?`<div class="exam-day off"><strong>${d.busy.mins?"Short day":"Day off"}</strong> <span class="small">${esc(d.busy.label||"No revision")}${d.busy.mins?` (${d.busy.mins} min)`:""}${d.busy.to>d.date?" until "+fmt(d.busy.to):""}</span></div>`:""}${d.exams.map(e=>`<div class="exam-day"><strong>${esc(e.name)}</strong> <span class="small">${ETYPES[e.type]}. Good luck!</span></div>`).join("")}<ul>${d.items.map(i=>i.paper?`<li><span class="dot" style="--k:var(--blue)"></span><span>Timed past paper for ${esc(i.paper.name)} <span class="chip k-paper">Past paper</span> <span class="tag">${i.mins} min</span></span></li>`:i.mixed?`<li><span class="dot" style="--k:var(--c5)"></span><span>${i.names.map(esc).join(", ")} <span class="chip k-mixed">Mixed practice</span> <span class="tag">${i.mins} min</span></span></li>`:`<li><span class="dot" style="--k:var(${LIK[conf(i.topic)][1]})"></span><span>${esc(i.name)} <span class="chip k-${i.kind}">${KIND[i.kind].name}</span> <span class="tag">${i.mins} min${i.pinned?", moved":""}</span> <button class="link small mv" data-move="${esc(i.topic)}|${d.date}|${i.mins}">Move</button></span></li>`).join("")}</ul></div></div>`;
+const nameOf=k=>T().find(t=>t.key===k)?.name||k;
+const sessHTML=i=>{
+ if(i.paper)return`<div class="sess"><span class="dot" style="--k:var(--blue)"></span><div class="grow"><strong>Timed past paper</strong><br><span class="small mute">${i.mins} min · practice for ${esc(i.paper.name)}</span><br><span class="chip k-paper">Timed past paper</span></div>${howHTML("paper")}</div>`;
+ if(i.mixed)return`<div class="sess"><span class="dot" style="--k:var(--c5)"></span><div class="grow"><strong>Mixed practice</strong><br><span class="small mute">${i.mins} min · ${i.names.map(esc).join(", ")}</span><br><span class="chip k-mixed">Mixed practice</span></div><button class="link" data-mixskip="${esc(i.mixed.join(","))}">Skip</button><button class="go" data-donemix="${esc(i.mixed.join(","))}|${i.mins}">Done</button>${howHTML("mixed")}</div>`;
+ return`<div class="sess"><span class="dot" style="--k:var(${LIK[conf(i.topic)][1]})"></span><div class="grow"><strong>${esc(i.name)}</strong><br><span class="small mute">${i.mins} min · ${esc(i.area)}</span>${egOf(i.topic)?`<span class="eg">e.g. ${esc(egOf(i.topic))}</span>`:"<br>"}<span class="chip k-${i.kind}">${KIND[i.kind].name}</span></div><button class="link" data-move="${esc(i.topic)}|${today()}|${i.mins}">Move</button><button class="go" data-done="${esc(i.topic)}" data-mins="${i.mins}">Done ✓</button>${howHTML(i.kind)}</div>`}
+
+
+/* ---------- Progress over time: weekly snapshot of ratings (100% stacked columns) + this week's numbers ---------- */
+const mon=d=>{const x=parse(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return ymd(x)};
+function weeks(){const ts=T(),h=(S.hist||[]).filter(x=>ts.some(t=>t.key===x.k)).sort((a,b)=>a.d.localeCompare(b.d));if(!h.length)return[];
+ let w=mon(h[0].d);const end=mon(today()),out=[];
+ while(w<=end){const e=addD(w,6)<today()?addD(w,6):today(),cur={};for(const x of h){if(x.d>e)break;cur[x.k]=x.c}
+  const cnt=[0,0,0,0,0,0];let nt=0;for(const t of ts){const c=cur[t.key];if(c===undefined||c===0)cnt[0]++;else if(c<0)nt++;else cnt[c]++}
+  out.push({w,e,cnt,nt,n:ts.length});w=addD(w,7)}
+ return out.slice(-12)}
+function progressHTML(){const W=weeks(),wk=mon(today());
+ const ss=S.sessions.filter(x=>!x.deletedAt),thisW=ss.filter(x=>x.date>=wk),lastW=ss.filter(x=>x.date>=addD(wk,-7)&&x.date<wk);
+ const mins=a=>a.reduce((s,x)=>s+(x.mins||S.profile.len),0);
+ const first=W[0],last=W[W.length-1],conf=w=>w?w.cnt[4]+w.cnt[5]:0;
+ const tile=(v,l,sub)=>`<div class="tile"><b>${v}</b><span>${l}</span>${sub?`<small>${sub}</small>`:""}</div>`;
+ const hm=m=>m<60?m+"m":Math.floor(m/60)+"h"+(m%60?" "+(m%60)+"m":"");
+ const delta=(a,b,u)=>a===b?"same as last week":`${a>b?"+":"−"}${u(Math.abs(a-b))} vs last week`;
+ const tiles=`<div class="tiles">${tile(thisW.length,"sessions this week",delta(thisW.length,lastW.length,n=>n))}${tile(hm(mins(thisW)),"revised this week",delta(mins(thisW),mins(lastW),hm))}${tile(conf(last),"topics feel confident",W.length>1?`${conf(last)-conf(first)>=0?"+":"−"}${Math.abs(conf(last)-conf(first))} since ${fmt(first.w,{day:"numeric",month:"short"})}`:"")}</div>`;
+ if(W.length<1)return tiles+`<p class="small mute">Rate some topics and your progress chart starts here.</p>`;
+ const order=[5,4,3,2,1];
+ const cols=W.map((w,i)=>{const seg=order.map(c=>w.cnt[c]?`<span style="height:${w.cnt[c]/w.n*100}%;background:var(${LIK[c][1]})"></span>`:"").join("");
+  return`<button class="col" data-tip="${i}" aria-label="Week of ${fmt(w.w,{day:"numeric",month:"short"})}: ${order.map(c=>w.cnt[c]+" rated "+c).join(", ")}, ${w.cnt[0]} not rated"><span class="stack">${seg}</span><span class="xl">${fmt(w.w,{day:"numeric",month:"short"})}</span></button>`}).join("");
+ const rows=W.map(w=>`<tr><td>${fmt(w.w,{day:"numeric",month:"short"})}</td>${[1,2,3,4,5].map(c=>`<td>${w.cnt[c]}</td>`).join("")}<td>${w.cnt[0]}</td><td>${w.nt}</td></tr>`).join("");
+ return`${tiles}<h3 style="margin-top:14px">How your ratings have changed</h3><p class="small mute">Each column is one week: the share of your ${last.n} topics at each rating. Blue growing from the bottom means more topics you feel sure about.</p>
+ <div class="chart" id="pchart"><div class="yax"><span>100%</span><span>50%</span><span>0%</span></div><div class="cols">${cols}</div><div class="ptip" id="ptip" hidden></div></div>
+ <div class="legend">${[5,4,3,2,1].map(c=>`<span style="--k:var(${LIK[c][1]})">${c} ${LIK[c][0]}</span>`).join("")}<span style="--k:var(--c0)">Not rated or not taught</span></div>
+ <details><summary>Show as a table</summary><div class="scroll"><table class="rules"><tr><th>Week of</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>Not rated</th><th>Not taught</th></tr>${rows}</table></div></details>`}
+function showTip(i){const W=weeks(),w=W[i],tip=document.getElementById("ptip"),col=document.querySelector(`[data-tip="${i}"]`);if(!w||!tip||!col)return;
+ tip.innerHTML=`<strong>Week of ${fmt(w.w,{day:"numeric",month:"short"})}</strong>${[5,4,3,2,1].map(c=>`<div><i style="background:var(${LIK[c][1]})"></i>${c} ${LIK[c][0]}<b>${w.cnt[c]}</b></div>`).join("")}<div><i style="background:var(--c0)"></i>Not rated<b>${w.cnt[0]+w.nt}</b></div>`;
+ tip.hidden=false;const ch=document.getElementById("pchart").getBoundingClientRect(),r=col.getBoundingClientRect();
+ let x=r.left-ch.left+r.width/2-tip.offsetWidth/2;x=Math.max(0,Math.min(ch.width-tip.offsetWidth,x));tip.style.left=x+"px"}
+document.addEventListener("pointerover",ev=>{const c=ev.target.closest?.("[data-tip]");if(c)showTip(+c.dataset.tip)});
+document.addEventListener("focusin",ev=>{const c=ev.target.closest?.("[data-tip]");if(c)showTip(+c.dataset.tip)});
+document.addEventListener("pointerout",ev=>{const c=ev.target.closest?.("[data-tip]");if(c&&!c.contains(ev.relatedTarget)){const t=document.getElementById("ptip");if(t)t.hidden=true}});
+
+
+/* ---------- Revision tips ---------- */
+VIEW.tips=function(){const L=S.profile?.len||30,brk=L>=45?10:5;
+ const sec=(id,ic,bg,title,body)=>`<section class="card tipcard" id="t-${id}"><h2><span class="ic" style="background:${bg}">${ic}</span>${title}</h2>${body}</section>`;
+ return`<h1>Revision tips</h1><p class="mute">What works for maths revision, and how to make a revision day count.</p>
+ <nav class="tipnav" aria-label="Sections"><a href="#tips" data-jump="t-how">How to revise</a><a href="#tips" data-jump="t-day">A revision day</a><a href="#tips" data-jump="t-maths">Maths habits</a><a href="#tips" data-jump="t-well">Sleep and breaks</a><a href="#tips" data-jump="t-before">The day before</a><a href="#tips" data-jump="t-exam">In the exam</a></nav>
+ ${sec("how",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>',"#e3e8ff","How to revise",`<ul>
+ <li><b>Test yourself first, then check.</b> Doing questions from memory beats reading notes. If you can't do a question, that's useful: it shows you what to work on.</li>
+ <li><b>Little and often.</b> Three 30-minute sessions on different days beat one 90-minute session. Your plan already spaces topics out for you.</li>
+ <li><b>Mix your questions.</b> Once a topic feels OK, practise it mixed with other topics. In the exam you have to work out which method a question needs.</li>
+ <li><b>Mark straight away.</b> Check each answer as soon as you finish it, so a mistake doesn't turn into a habit.</li>
+ <li><b>Keep a mistakes list.</b> Write each mistake and the fix in the topic's note. Read it before the next session on that topic.</li>
+ <li><b>Explain it out loud.</b> If you can explain why each step works, you really know it.</li></ul>
+ <div class="dont small"><b>Feels useful but isn't:</b> rereading notes, highlighting, copying out notes neatly, and watching a video without doing any questions yourself.</div>`)}
+ ${sec("day",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/></svg>',"#fff1c7","A good revision day",`<p class="small mute">An example for a full day off school, with ${L}-minute sessions. Move the times to suit you.</p>
+ <ol class="dayplan">
+ <li><time>9:00</time><span>Plan the day: check today's sessions in the app, gather paper, a pen, your calculator and past papers.</span></li>
+ <li><time>9:15</time><span>Session 1: your weakest topic, while you're fresh. <span class="chip k-learn k">Learn it again</span></span></li>
+ <li class="brk"><time>${brk} min</time><span>Break: stand up, get water, no phone scrolling.</span></li>
+ <li><time></time><span>Session 2: a different topic. <span class="chip k-practise k">Recall, then practise</span></span></li>
+ <li class="brk"><time>${brk} min</time><span>Break.</span></li>
+ <li><time></time><span>Session 3: mixed questions on topics you know. <span class="chip k-mixed k">Mixed practice</span></span></li>
+ <li class="brk"><time>1 hour</time><span>Lunch, and get outside if you can.</span></li>
+ <li><time>14:00</time><span>A timed past paper or part of one, then mark it with the mark scheme. <span class="chip k-paper k">Past paper</span></span></li>
+ <li><time>15:30</time><span>Go through your mistakes, add them to your notes, and re-rate the topics in the app.</span></li>
+ <li><time>16:00</time><span>Stop. Exercise, see friends, do something you enjoy. An evening off helps you remember the day's work.</span></li></ol>
+ <p class="small">Most students can only focus well for about 4 to 5 hours of revision a day. More than that usually means less learning, not more.</p>`)}
+ ${sec("maths",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg>',"#ffe3dc","Maths habits that win marks",`<ul>
+ <li><b>Always show your working.</b> Most marks are for the method, so a wrong final answer can still score.</li>
+ <li><b>Use the calculator you'll use in the exam,</b> and practise with it: fractions, powers, memory and statistics modes.</li>
+ <li><b>Know what's on the formula sheet.</b> Learn the formulas that aren't given. Make a one-page list and test yourself on it.</li>
+ <li><b>Read the question twice.</b> Underline what it asks for: units, rounding, "give an exact answer", "show that".</li>
+ <li><b>Check your answer makes sense.</b> Is a probability between 0 and 1? Is an angle in a triangle less than 180°?</li>
+ <li><b>Draw a diagram</b> for any geometry, vectors or probability question, even if one isn't asked for.</li></ul>`)}
+ ${sec("well",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14A8 8 0 1 1 10 4a6 6 0 0 0 10 10z"/></svg>',"#d5f6ea","Sleep, breaks and staying well",`<ul>
+ <li><b>Sleep is part of revision.</b> Your brain stores what you learned while you sleep. Teenagers need 8 to 10 hours a night.</li>
+ <li><b>Put your phone in another room.</b> Even a phone that's switched off but on the desk takes some of your attention.</li>
+ <li><b>Take short breaks</b> between sessions and move around. A walk is better than scrolling.</li>
+ <li><b>Eat properly and drink water.</b> Skipping meals makes it hard to concentrate.</li>
+ <li><b>Don't revise late into the night.</b> Stop at least an hour before bed.</li>
+ <li><b>Feeling stressed or stuck?</b> Talk to your teacher, a parent or a friend. Lots of students feel the same, and talking about it helps.</li></ul>`)}
+ ${sec("before",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12v12H6zM9 8V5h6v3M9 13h6"/></svg>',"#ece4ff","The day before the exam",`<ul>
+ <li><b>Keep it light.</b> Look over your mistakes list and formulas. Don't start a new topic.</li>
+ <li><b>Pack your bag:</b> two black pens, pencil, ruler, protractor, compasses, eraser, and a calculator with a fresh battery if it's allowed.</li>
+ <li><b>Check the time and room</b> of the exam, and plan to arrive early.</li>
+ <li><b>Go to bed at your normal time.</b> A good night's sleep is worth more than an extra hour of cramming.</li></ul>`)}
+ ${sec("exam",'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#141833" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 13V9M10 3h4"/></svg>',"#e3e8ff","In the exam",`<ul>
+ <li><b>Look through the whole paper first,</b> then start with a question you feel good about.</li>
+ <li><b>Use the marks as a clock:</b> roughly one minute for each mark. Don't get stuck. Move on and come back later.</li>
+ <li><b>Never leave a blank.</b> Write down any formula or first step you know, because it can earn a method mark.</li>
+ <li><b>Keep 5 to 10 minutes at the end</b> to check your answers, units and rounding.</li></ul>`)}
+ <p class="small mute">Based on research into how people learn (<a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky et al. 2013</a>, <a href="https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf">Rohrer and Hartwig</a>), sleep advice for teenagers from the American Academy of Sleep Medicine, and a study on phones and attention (Ward et al. 2017).</p>`};
+
+/* ---------- Weeks and the weekly PDF ---------- */
+function weeksOf(pl){const out=[];for(const d of pl.days){const w=mon(d.date);let g=out.find(x=>x.start===w);if(!g)out.push(g={start:w,days:[],mins:0});g.days.push(d);g.mins+=d.items.reduce((a,i)=>a+i.mins,0)}return out}
+const pdfSafe=t=>String(t).replace(/≠/g,"!=").replace(/∝/g,"prop. to ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/[^\x20-\xFF]/g,"");
+let jsPDFp=null;
+function loadPDF(){return jsPDFp||(jsPDFp=new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf.jsPDF);const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=()=>res(window.jspdf.jsPDF);sc.onerror=()=>{jsPDFp=null;rej(new Error("load"))};document.head.append(sc)}))}
+const HEX={1:"#a8202a",2:"#ee8b7f",3:"#bdbdbd",4:"#6aa2ec",5:"#1a4aa6",0:"#d9dce6"};
+const KHEX={learn:"#ff6a4d",practise:"#f2b400",exam:"#2f4bff",quiz:"#12b886",mixed:"#7c4dff",paper:"#141833"};
+async function weekPDF(start){
+ const jsPDF=await loadPDF(),pl=buildPlan(),p=S.profile;
+ const doc=new jsPDF({orientation:"landscape",unit:"mm",format:"a4"}),W=297,H=210,M=10,colW=(W-2*M-6*3)/7;
+ const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+ doc.setFillColor(...rgb("#2f4bff"));doc.rect(0,0,W,24,"F");
+ doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(18);
+ doc.text(pdfSafe("Revision plan: week of "+fmt(start,{weekday:"long",day:"numeric",month:"long",year:"numeric"})),M,11);
+ doc.setFont("helvetica","normal");doc.setFontSize(10);
+ const ex=liveExams().filter(e=>e.date>=start);
+ doc.text(pdfSafe(COURSES[p.course].name+", "+p.level+(ex[0]?"   |   "+ex[0].name+": "+fmt(ex[0].date,{weekday:"short",day:"numeric",month:"short"}):"")),M,18);
+ let total=0;
+ for(let i=0;i<7;i++){const d=addD(start,i),x=M+i*(colW+3),day=pl.days.find(z=>z.date===d);let y=30;
+  doc.setFillColor(...rgb(d===today()?"#ffc83d":"#eef1ff"));doc.roundedRect(x,y,colW,11,2.5,2.5,"F");
+  doc.setTextColor(20,24,51);doc.setFont("helvetica","bold");doc.setFontSize(10);doc.text(pdfSafe(fmt(d,{weekday:"short",day:"numeric",month:"short"})),x+3,y+7);
+  const free=minsOn(d);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.text(free?free+" min":"",x+colW-3,y+7,{align:"right"});
+  y+=14;
+  const blocks=[];
+  if(day?.busy||(busyOn(d)&&!minsOn(d)))blocks.push({t:(busyOn(d).label||"Day off"),s:"Day off",c:"#9aa0ad"});
+  for(const e of (day?.exams||[]))blocks.push({t:e.name,s:ETYPES[e.type]+". Good luck!",c:"#ff6a4d",exam:true});
+  for(const it of (day?.items||[])){total+=it.mins;
+   if(it.paper)blocks.push({t:"Timed past paper",s:it.mins+" min · for "+it.paper.name,c:KHEX.paper,box:true});
+   else if(it.mixed)blocks.push({t:"Mixed practice: "+it.names.join(", "),s:it.mins+" min",c:KHEX.mixed,box:true});
+   else blocks.push({t:it.name,s:it.mins+" min · "+KIND[it.kind].name,c:KHEX[it.kind],dot:HEX[conf(it.topic)],box:true})}
+  for(const bk of blocks){doc.setFont("helvetica","bold");doc.setFontSize(8.5);const lines=doc.splitTextToSize(pdfSafe(bk.t),colW-9);doc.setFont("helvetica","normal");doc.setFontSize(7.5);
+   const lines2=doc.splitTextToSize(pdfSafe(bk.s),colW-9),h=4+lines.length*3.6+lines2.length*3.2+2;
+   if(y+h>H-34)break;
+   doc.setFillColor(...rgb(bk.exam?"#ffe3dc":"#f6f7fc"));doc.roundedRect(x,y,colW,h,2,2,"F");
+   doc.setFillColor(...rgb(bk.c));doc.rect(x,y+1.5,1.6,h-3,"F");
+   doc.setTextColor(20,24,51);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text(lines,x+4,y+4.8);
+   doc.setTextColor(90,96,128);doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.text(lines2,x+4,y+4.8+lines.length*3.6);
+   if(bk.box){doc.setDrawColor(150,156,180);doc.setLineWidth(.3);doc.roundedRect(x+colW-5,y+2,3.2,3.2,.6,.6,"S")}
+   y+=h+2.5}
+  if(!blocks.length){doc.setTextColor(150,156,180);doc.setFontSize(8);doc.text(d<today()?"(already past)":"Rest day",x+3,y+4)}}
+ // key
+ let ky=H-30;doc.setDrawColor(226,230,245);doc.line(M,ky-3,W-M,ky-3);
+ doc.setTextColor(20,24,51);doc.setFont("helvetica","bold");doc.setFontSize(9);doc.text(pdfSafe("This week: "+hrs(total)+" of revision. Tick the box when a session is done."),M,ky+1);
+ const keys=["learn","practise","exam","quiz","mixed","paper"],kw=(W-2*M)/3;
+ keys.forEach((k,i)=>{const x=M+(i%3)*kw,y=ky+6+Math.floor(i/3)*9;doc.setFillColor(...rgb(KHEX[k]));doc.roundedRect(x,y-2.6,3,3,.6,.6,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(20,24,51);doc.text(pdfSafe(KIND[k].name),x+5,y);
+  doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(90,96,128);doc.text(doc.splitTextToSize(pdfSafe(KIND[k].steps[0]),kw-8)[0],x+5,y+3.3)});
+ return doc.output("blob")}
+async function saveFile(name,blob){
+ if(window.self!==window.top){try{const dl=await window.claude?.use?.("downloads");if(dl){await dl.save({filename:name,data:blob});return"saved"}}catch(e){if(e?.code==="declined")return"declined";return"failed"}return"failed"}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);return"saved"}
+
+/* ---------- Dialogs ---------- */
+function sheet(html){layer.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><div class="card">${html}</div></div>`;layer.querySelector("button,input,select,textarea")?.focus()}
+const close=()=>{layer.innerHTML=""};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+let curCtx=null;
+function examSheet(id,ctx){ctx=curCtx=ctx||{list:S.exams,topics:T(),msg:"Exam saved. Your plan is updated."};const e=id==="new"?{id:"new",name:"",type:"mock",date:addD(today(),28),scope:"all",topics:[]}:ctx.list.find(x=>x.id===id);
+ const byA={};for(const t of ctx.topics)(byA[t.area]=byA[t.area]||[]).push(t);
+ sheet(`<h2 style="margin-top:0">${id==="new"?"Add an exam":"Edit exam"}</h2><form id="exf" style="max-height:70vh;overflow:auto">
+ <label for="etype">Type</label><select id="etype">${Object.entries(ETYPES).map(([k,v])=>`<option value="${k}" ${e.type===k?"selected":""}>${v}</option>`).join("")}</select>
+ <label for="ename">Name</label><input id="ename" type="text" required value="${esc(e.name)}" placeholder="e.g. January mock, Paper 1">
+ <label for="edate">Date</label><input id="edate" type="date" required value="${e.date}">
+ <label>What does it cover?</label><label class="chk"><input type="radio" name="scope" value="all" ${e.scope==="all"?"checked":""}> The whole course</label><label class="chk"><input type="radio" name="scope" value="some" ${e.scope!=="all"?"checked":""}> Only some topics</label>
+ <div id="scopebox" ${e.scope==="all"?"hidden":""}>${Object.entries(byA).map(([a,list])=>`<details><summary><label class="chk" style="font-weight:500"><input type="checkbox" data-area="${esc(a)}" ${list.every(t=>(e.topics||[]).includes(t.key))?"checked":""}> ${esc(a)}</label></summary>${list.map(t=>`<label class="chk small"><input type="checkbox" data-t="${esc(t.key)}" data-a="${esc(a)}" ${(e.topics||[]).includes(t.key)?"checked":""}> ${esc(t.name)}</label>`).join("")}</details>`).join("")}</div>
+ <div class="row" style="margin-top:14px"><button class="pri" type="submit">Save</button><button type="button" data-close>Cancel</button>${id!=="new"?`<button type="button" data-del="${e.id}">Delete</button>`:""}</div></form>`);
+ const f=document.getElementById("exf");
+ f.addEventListener("change",ev=>{const x=ev.target;if(x.name==="scope")document.getElementById("scopebox").hidden=x.value==="all";
+  if(x.dataset.area!==undefined)f.querySelectorAll(`[data-a="${CSS.escape(x.dataset.area)}"]`).forEach(c=>c.checked=x.checked);
+  if(x.id==="etype"&&x.value==="topic"){f.querySelector('[name=scope][value=some]').checked=true;document.getElementById("scopebox").hidden=false}});
+ f.addEventListener("submit",ev=>{ev.preventDefault();const scope=f.querySelector("[name=scope]:checked").value==="all"?"all":"some";
+  const topics=[...f.querySelectorAll("[data-t]:checked")].map(c=>c.dataset.t);
+  if(scope==="some"&&!topics.length){toast("Tick at least one topic");return}
+  const rec={name:document.getElementById("ename").value.trim()||ETYPES[document.getElementById("etype").value],type:document.getElementById("etype").value,date:document.getElementById("edate").value,scope,topics,updatedAt:now()};
+  if(id==="new")ctx.list.push({id:uid(),deletedAt:null,...rec});else Object.assign(e,rec);
+  save();close();toast(ctx.msg);route()})}
+let pendingMins=0;
+function doneSheet(k){sheet(`<h2 style="margin-top:0">Nice work!</h2><p>How confident do you feel about <strong>${esc(nameOf(k))}</strong> now?</p>${likButtons("done:"+k,conf(k),true)}<div class="row" style="margin-top:14px"><button type="button" data-skip="${esc(k)}">Same as before</button><button type="button" data-close>Cancel</button></div>`)}
+function logDone(k){S.pins.forEach(x=>{if(x.topic===k&&x.date===today()&&!x.deletedAt)x.deletedAt=now()});S.sessions.push({id:uid(),topic:k,mins:pendingMins,date:today(),updatedAt:now(),deletedAt:null});save()}
+
+
+/* ---------- Classes: teacher shares exams by code, students send ratings back by code ---------- */
+let pendingClass=null;
+const levelOpts=c=>COURSES[c]?COURSES[c].levels.map(l=>`<option>${esc(l)}</option>`).join(""):"";
+function firstExtras(){return`<div class="card"><h3>Got a class code from your teacher?</h3><p class="small mute">It fills in your course and your exam dates.</p>${pendingClass?`<p><strong>Joined ${esc(pendingClass.n)}.</strong> Now choose your study time above.</p>`:`<button id="join">Join my class</button>`}</div>
+ <p class="small">Are you a teacher? <a href="#teacher">Open teacher tools</a></p>`}
+function meExtras(){const j=S.joined,bz=liveBusy().filter(b=>b.to>=today());
+ return`<h2>Your class</h2><div class="card">${j?`<p>You're in <strong>${esc(j.name)}</strong>. Exams your teacher set are marked "from your teacher".</p><div class="row"><button class="pri" id="sendr">Send my ratings to my teacher</button><button id="join">Paste a new class code</button></div><p class="small mute">The code holds your topic ratings only, never your name.</p>`
+ :`<p class="small mute">If your teacher gives you a class code, paste it here to add their exam dates.</p><button id="join">Join my class</button>`}</div>
+ <h2>Days off</h2><div class="card"><p class="small mute">Holidays, other subjects' exams, trips: no revision is planned on these days.</p>
+ ${bz.map(b=>`<div class="sess"><span class="dot" style="--k:var(--c0)"></span><div class="grow"><strong>${esc(b.label||"Day off")}</strong><br><span class="small mute">${fmt(b.from)}${b.to>b.from?" to "+fmt(b.to):""}${b.mins?` · ${b.mins} min only`:" · no revision"}</span></div><button data-busydel="${b.id}">Remove</button></div>`).join("")}
+ <div class="row" style="margin-top:8px"><div><label for="bfrom">From</label><input type="date" id="bfrom" value="${today()}"></div><div><label for="bto">To</label><input type="date" id="bto" value="${today()}"></div></div>
+ <label for="blabel">What is it?</label><input type="text" id="blabel" placeholder="e.g. Christmas holiday, Physics exam"><label for="bmins">Time you can still revise on these days</label><select id="bmins"><option value="0">None</option>${[15,30,45,60].map(m=>`<option value="${m}">${m} min</option>`).join("")}</select>
+ <p><button id="addbusy">Add days off</button></p></div>
+ <p class="small">Are you a teacher? <a href="#teacher">Open teacher tools</a></p>`}
+function applyClass(o){const ts=topicsFor({course:o.c,level:o.l});S.joined={id:o.id,name:o.n};
+ const ids=new Set(o.e.map(e=>e.id));
+ for(const x of S.exams)if(x.classId===o.id&&!ids.has(x.id)&&!x.deletedAt){x.deletedAt=now();x.updatedAt=now()}
+ for(const e of o.e){const rec={name:e.n,type:e.ty,date:e.d,scope:e.s==="all"?"all":"some",topics:e.s==="all"?[]:e.s.map(i=>ts[i]?.key).filter(Boolean),classId:o.id,updatedAt:now(),deletedAt:null};
+  const x=S.exams.find(y=>y.id===e.id);if(x)Object.assign(x,rec);else S.exams.push({id:e.id,...rec})}save()}
+function codeSheet(title,code,note){sheet(`<h2 style="margin-top:0">${esc(title)}</h2><p class="small">${esc(note)}</p><textarea id="codebox" readonly style="font-size:13px">${esc(code)}</textarea><div class="row" style="margin-top:12px"><button class="pri" id="copycode">Copy code</button><button data-close>Close</button></div>`)}
+const classTopics=c=>topicsFor({course:c.course,level:c.level});
+function classPack(c){const ts=classTopics(c);return{k:"class",id:c.id,n:c.name,c:c.course,l:c.level,e:c.exams.filter(e=>!e.deletedAt).map(e=>({id:e.id,n:e.name,ty:e.type,d:e.date,s:e.scope==="all"?"all":e.topics.map(k=>ts.findIndex(t=>t.key===k)).filter(i=>i>=0)}))}}
+VIEW.teacher=function(){const cl=S.teach.classes.filter(c=>!c.deletedAt);
+ return`${S.setupDone?"":`<p><a href="#start">← Back to student set-up</a></p>`}<h1>Teacher tools</h1>
+ <p class="mute">Set the exam dates for a class once and share them with a code. Students paste it into their app. They can send their topic ratings back to you as a code too, with no names, so you can see which topics the class finds hardest.</p>
+ ${cl.map(classCard).join("")}
+ <h2>New class</h2><div class="card"><label for="tname">Class name</label><input type="text" id="tname" placeholder="e.g. 11B Maths">
+ <div class="row"><div><label for="tcourse">Course</label><select id="tcourse"><option value="">Choose</option>${Object.entries(COURSES).map(([k,c])=>`<option value="${k}">${esc(c.name)}</option>`).join("")}</select></div><div><label for="tlevel">Tier or level</label><select id="tlevel"></select></div></div>
+ <p><button class="pri" id="addclass">Create class</button></p></div>`};
+function classCard(c){const ts=classTopics(c),ex=c.exams.filter(e=>!e.deletedAt).sort((a,b)=>a.date.localeCompare(b.date)),rs=c.responses||[];
+ const avg=ts.map((t,i)=>{const v=rs.map(r=>+r.r[i]).filter(Boolean);return{t,n:v.length,a:v.length?v.reduce((x,y)=>x+y,0)/v.length:0}});
+ const low=avg.filter(x=>x.n).sort((a,b)=>a.a-b.a).slice(0,5);
+ const byA={};avg.forEach(x=>(byA[x.t.area]=byA[x.t.area]||[]).push(x));
+ return`<div class="card"><h2 style="margin-top:0">${esc(c.name)}</h2><p class="small mute">${esc(COURSES[c.course].name)}, ${esc(c.level)}</p>
+ <h3>Exams</h3>${ex.length?ex.map(e=>`<div class="sess"><span class="dot" style="--k:var(--pen)"></span><div class="grow"><strong>${esc(e.name)}</strong><br><span class="small mute">${ETYPES[e.type]} · ${fmt(e.date)} · ${e.scope==="all"?"whole course":e.topics.length+" topics"}</span></div><button data-tedit="${c.id}|${e.id}">Edit</button></div>`).join(""):`<p class="small mute">No exams yet.</p>`}
+ <div class="row" style="margin:8px 0 16px"><button data-tedit="${c.id}|new">Add an exam</button><button class="pri" data-tcode="${c.id}">Share class code</button></div>
+ <h3>Class confidence</h3>${rs.length?`<p class="small mute">${rs.length} student${rs.length>1?"s have":" has"} sent ratings. Lowest first:</p>
+ ${low.map(x=>heatRow(x)).join("")}
+ <details><summary>All topics</summary>${Object.entries(byA).map(([a,l])=>`<div class="area-lbl">${esc(a)}</div>${l.map(heatRow).join("")}`).join("")}</details>`:`<p class="small mute">No ratings yet. Ask students to tap "Send my ratings to my teacher" and send you the code.</p>`}
+ <div class="row" style="margin-top:8px"><button data-tresp="${c.id}">Add student codes</button><button data-tdel="${c.id}">Delete class</button></div></div>`}
+const heatRow=x=>`<div style="margin:6px 0"><div class="tname small"><span>${esc(x.t.name)}</span><span class="mute" style="white-space:nowrap">${x.n?x.a.toFixed(1)+" · "+x.n+" rated":"not rated"}</span></div><div class="bar" style="height:10px"><span style="width:${x.a/5*100}%;background:var(${LIK[Math.round(x.a)][1]})"></span></div></div>`;
+const findClass=id=>S.teach.classes.find(c=>c.id===id);
+function CLICK(b,d){
+ if(b.id==="join"){sheet(`<h2 style="margin-top:0">Join your class</h2><label for="jt">Paste the code from your teacher</label><textarea id="jt"></textarea><div class="row" style="margin-top:12px"><button class="pri" id="joingo">Join</button><button data-close>Cancel</button></div>`);return true}
+ if(b.id==="joingo"){const o=decAll(document.getElementById("jt").value).find(x=>x.k==="class");if(!o||!COURSES[o.c]){toast("That doesn't look like a class code.");return true}
+  close();if(!S.profile){S.profile={id:uid(),course:o.c,level:o.l,week:[30,30,30,30,30,60,60],len:30,updatedAt:now()};applyClass(o);S.wiz=1;save();route();toast("You're in "+o.n+". Your teacher's exams are added.");return true}
+  if(S.profile.course!==o.c||S.profile.level!==o.l){pendingClass=o;sheet(`<h2 style="margin-top:0">Switch course?</h2><p>This class is for <strong>${esc(COURSES[o.c].name)}, ${esc(o.l)}</strong>. You're set up for ${esc(COURSES[S.profile.course].name)}, ${esc(S.profile.level)}. Your ratings for each course are kept.</p><div class="row"><button class="pri" id="joinswitch">Switch and join</button><button data-close>Cancel</button></div>`);return true}
+  applyClass(o);toast("Your teacher's exams are added.");route();return true}
+ if(b.id==="joinswitch"){S.profile.course=pendingClass.c;S.profile.level=pendingClass.l;applyClass(pendingClass);pendingClass=null;close();toast("Switched and joined.");route();return true}
+ if(b.id==="sendr"){const ts=T();codeSheet("Send your ratings",enc({k:"rate",cid:S.joined.id,rid:S.profile.id,c:S.profile.course,l:S.profile.level,r:ts.map(t=>conf(t.key)).join(""),at:today()}),"Copy this code and send it to your teacher, for example by email or Teams. It holds your topic ratings only, not your name.");return true}
+ if(b.id==="copycode"){const t=document.getElementById("codebox");t.select();navigator.clipboard?.writeText(t.value).then(()=>toast("Copied"),()=>toast("Select the text and copy it"));return true}
+ if(b.id==="addbusy"){const f=document.getElementById("bfrom").value,t=document.getElementById("bto").value;if(!f||!t){toast("Choose the dates");return true}
+  S.busy.push({id:uid(),from:f<t?f:t,to:f<t?t:f,label:document.getElementById("blabel").value.trim(),mins:+document.getElementById("bmins").value,updatedAt:now(),deletedAt:null});save();toast("Days off added. Your plan is updated.");route();return true}
+ if(d.busydel){const x=S.busy.find(y=>y.id===d.busydel);x.deletedAt=now();x.updatedAt=now();save();route();return true}
+ if(b.id==="addclass"){const n=document.getElementById("tname").value.trim(),c=document.getElementById("tcourse").value;if(!n||!c){toast("Add a class name and course");return true}
+  S.teach.classes.push({id:uid(),name:n,course:c,level:document.getElementById("tlevel").value,exams:[],responses:[],updatedAt:now(),deletedAt:null});save();toast("Class created");route();return true}
+ if(d.tedit){const[cid,eid]=d.tedit.split("|"),c=findClass(cid);examSheet(eid,{list:c.exams,topics:classTopics(c),msg:"Exam saved. Share the class code again so students get it."});return true}
+ if(d.tcode){const c=findClass(d.tcode);if(!c.exams.some(e=>!e.deletedAt)){toast("Add an exam first");return true}codeSheet("Class code for "+c.name,enc(classPack(c)),"Send this code to your students. They tap Join my class and paste it. If you change the exams later, send the new code and they paste it again.");return true}
+ if(d.tresp){sheet(`<h2 style="margin-top:0">Add student codes</h2><label for="rt2">Paste one or more codes</label><textarea id="rt2" placeholder="You can paste a whole email thread: the codes are picked out."></textarea><div class="row" style="margin-top:12px"><button class="pri" data-trespgo="${d.tresp}">Add</button><button data-close>Cancel</button></div>`);return true}
+ if(d.trespgo){const c=findClass(d.trespgo),all=decAll(document.getElementById("rt2").value).filter(o=>o.k==="rate");let ok=0,bad=0;c.responses=c.responses||[];
+  for(const o of all){if(o.cid!==c.id||o.c!==c.course||o.l!==c.level){bad++;continue}const i=c.responses.findIndex(r=>r.rid===o.rid);const rec={rid:o.rid,r:o.r,at:o.at};if(i>=0)c.responses[i]=rec;else c.responses.push(rec);ok++}
+  c.updatedAt=now();save();close();toast(ok?`Added ${ok} student${ok>1?"s":""}${bad?`, ${bad} for another class skipped`:""}.`:"No codes for this class found.");route();return true}
+ if(d.tdel){sheet(`<h2 style="margin-top:0">Delete this class?</h2><p>Its exams and student ratings on this device will be gone. Students keep their own copies.</p><div class="row"><button class="pri" style="background:var(--pen)" data-tdelgo="${d.tdel}">Delete</button><button data-close>Keep it</button></div>`);return true}
+ if(d.tdelgo){const c=findClass(d.tdelgo);c.deletedAt=now();save();close();route();return true}
+ return false}
+document.addEventListener("change",ev=>{const x=ev.target;
+ if(x.dataset.wza!==undefined){document.querySelectorAll(`[data-wzta="${CSS.escape(x.dataset.wza)}"]`).forEach(c=>c.checked=x.checked);x.indeterminate=false;wzCount(x.dataset.wza)}
+ if(x.dataset.wzt!==undefined){const a=x.dataset.wzta,all=[...document.querySelectorAll(`[data-wzta="${CSS.escape(a)}"]`)],n=all.filter(c=>c.checked).length,box=document.querySelector(`[data-wza="${CSS.escape(a)}"]`);box.checked=n===all.length;box.indeterminate=n>0&&n<all.length;wzCount(a)}});
+function wzCount(a){const all=[...document.querySelectorAll(`[data-wzta="${CSS.escape(a)}"]`)],n=all.filter(c=>c.checked).length,el=document.querySelector(`[data-wzn="${CSS.escape(a)}"]`);if(el)el.textContent=n?`${n} of ${all.length}`:""}
+document.addEventListener("change",ev=>{if(ev.target.id==="tcourse")document.getElementById("tlevel").innerHTML=levelOpts(ev.target.value)});
+
+
+/* ---------- Guided set-up: one step per screen, in order. Everything can be changed later. ---------- */
+const areasOf=()=>{const o={};for(const t of T())(o[t.area]=o[t.area]||[]).push(t);return Object.entries(o)};
+const SHORT={gcse:"GCSE",igcse:"IGCSE",alevel:"A Level",ibaa:"IB Maths AA",ibai:"IB Maths AI"};
+const TCOL={gcse:"#2f4bff",igcse:"#ff6a4d",alevel:"#7c4dff",ibaa:"#12b886",ibai:"#f5a700"};
+const PRESETS=[{n:"A little",d:"15 min on school days, 45 min at weekends",w:[15,15,15,15,15,45,45]},{n:"Steady",d:"30 min on school days, 1 hour at weekends",w:[30,30,30,30,30,60,60]},{n:"Lots",d:"1 hour on school days, 1½ hours at weekends",w:[60,60,60,60,60,90,90]}];
+const ENAME={mock:"Mock exams",final:"Final exams",topic:"Topic test"};
+let WZT="mock";
+const lvlWord=c=>c==="igcse"?"option":c==="ibaa"||c==="ibai"?"level":"tier";
+/* Fast start: four short screens, then straight to the plan. Days off and ratings are optional extras. */
+function wizSteps(){return[["course","What are you revising for?"],["exam","When's your next big exam?"],["time","How much time can you give it?"],["ready","Your plan is ready!"]]}
+VIEW.start=function(){const st=wizSteps(),i=S.wiz=Math.min(S.wiz,st.length-1),[id,title]=st[i];
+ return`<div class="wiz"><div class="dots" role="img" aria-label="Step ${i+1} of ${st.length}">${st.map((x,j)=>`<span class="${j<=i?"on":""}"></span>`).join("")}</div>
+ <h1>${esc(title)}</h1>${wizBody(id,S.profile)}
+ <div class="row wiznav">${i?`<button id="wback">Back</button>`:""}${id==="ready"?"":`<button class="pri" id="wnext">Next</button>`}</div></div>`};
+function wizBody(id,p){
+ if(id==="course"){const c=p?.course&&COURSES[p.course];
+  return`<p class="mute">Pick your course. It takes about a minute to get your plan.</p>
+  <div class="tiles">${Object.entries(COURSES).map(([k,x])=>`<button type="button" class="ctile" data-pickc="${k}" aria-pressed="${p?.course===k}" style="--tc:${TCOL[k]}"><b>${SHORT[k]}</b><span>${esc(x.name)}</span></button>`).join("")}</div>
+  ${c&&c.levels.length>1?`<h3 id="lvlh">Which ${lvlWord(p.course)}?</h3><div class="pills">${c.levels.map(l=>`<button type="button" data-picklv="${esc(l)}" aria-pressed="${p.level===l}">${esc(l)}</button>`).join("")}</div>`:""}
+  <div class="card"><strong>Got a class code from your teacher?</strong> ${S.joined?`<p class="small">You're in <strong>${esc(S.joined.name)}</strong>.</p>`:`<p class="small mute">It fills in your course and exam dates for you.</p><button id="join">Join my class</button>`}</div>
+  <p class="small">Are you a teacher? <a href="#teacher">Open teacher tools</a></p>`}
+ if(id==="exam"){const ex=liveExams().filter(e=>e.date>=today());
+  if(ex.length)return`<p class="mute">${S.joined?"Your teacher added these. ":""}Your plan counts down to these dates. You can add more any time in the Exams tab.</p>
+  <div class="card">${ex.map(e=>`<div class="sess"><span class="dot" style="--k:var(--pen)"></span><div class="grow"><strong>${esc(e.name)}</strong><br><span class="small mute">${ETYPES[e.type]} · ${fmt(e.date)}${e.classId?" · from your teacher":""}</span></div><button data-edit="${e.id}">Edit</button></div>`).join("")}</div><button data-edit="new">Add another exam</button>`;
+  return`<p class="mute">Your plan counts down to this date. You can add more exams later.</p>
+  <div class="card"><label id="etl">What is it?</label><div class="pills" role="group" aria-labelledby="etl">${Object.entries(ETYPES).map(([k,v])=>`<button type="button" data-pickt="${k}" aria-pressed="${WZT===k}">${v}</button>`).join("")}</div>
+  <label for="edate">Date of the ${WZT==="topic"?"test":"first paper"}</label><input type="date" id="edate" min="${today()}">
+  <div id="wzscope" ${WZT==="topic"?"":"hidden"}><label>Which topics are in the test?</label><p class="small mute">Tick a whole area, or open it to pick single topics. Your plan and quick check stick to these.</p>
+  ${areasOf().map(([a,list])=>`<details class="pick"><summary><label class="chk"><input type="checkbox" data-wza="${esc(a)}"> ${esc(a)}</label><span class="small mute" data-wzn="${esc(a)}"></span></summary>${list.map(t=>`<label class="chk small"><input type="checkbox" data-wzt="${esc(t.key)}" data-wzta="${esc(a)}"> ${esc(t.name)}</label>`).join("")}</details>`).join("")}</div></div>`}
+ if(id==="time"){const pr=PRESETS.findIndex(x=>x.w.join()===p.week.join());
+  return`<p class="mute">Be realistic: a plan you can keep beats a perfect one you can't. You can change this any time.</p>
+  <div class="presets">${PRESETS.map((x,j)=>`<button type="button" class="preset" data-preset="${j}" aria-pressed="${pr===j}"><b>${x.n}</b><span>${x.d}</span></button>`).join("")}</div>
+  <details class="card" ${pr<0?"open":""}><summary>Choose each day myself</summary><div class="weekgrid">${DAYS.map((d,i)=>`<label>${d}<select data-day="${i}">${[0,15,30,45,60,75,90,105,120,135,150,165,180].map(m=>`<option ${p.week[i]===m?"selected":""}>${m}</option>`).join("")}</select></label>`).join("")}</div>
+  <label for="len">Length of one full session</label><select id="len">${[20,25,30,45,60].map(m=>`<option value="${m}" ${p.len===m?"selected":""}>${m} minutes</option>`).join("")}</select></details>
+  <p class="small" id="timesum" aria-live="polite">${timeSum(1)}</p>`}
+ if(id==="ready"){const pl=buildPlan(),wk=pl.days.filter(d=>d.date<=addD(today(),6)),n=wk.reduce((a,d)=>a+d.items.length,0),m=wk.reduce((a,d)=>a+d.items.reduce((x,i)=>x+i.mins,0),0),first=pl.days.find(d=>d.items.length),nx=liveExams().find(e=>e.date>=today());
+  return`<section class="hero">
+  <div><div class="lead">Your first week</div><h1>${n} session${n===1?"":"s"}</h1><p>${hrs(m)} of revision${first?", starting "+(first.date===today()?"today":fmt(first.date,{weekday:"long"})):""}</p></div>${nx?`<div class="num"><b>${diff(today(),nx.date)}</b><span>days to ${esc(nx.name.toLowerCase())}</span></div>`:""}</section>
+  <div class="card qcta"><div class="qbig"><b>10</b><span>questions</span></div><div><h3>Make it fit you</h3><p class="small">Right now every topic gets the same time. Answer ${nx&&nx.scope!=="all"?"quick questions on the topics in your test":"10 quick questions"} and rate how well you understand each topic, about 5 minutes. Topics you already know get less time.</p><button class="pri" data-qstart="${nx&&nx.scope!=="all"?"exam:"+nx.id:"quick"}" data-fin="1">Start the quick check</button></div></div>
+  <button class="big" id="wfinish">Skip for now and see my plan</button>`}
+ return""}
+function wizNext(){const st=wizSteps(),id=st[Math.min(S.wiz,st.length-1)][0],p=S.profile;
+ if(id==="course"){if(!p?.course){toast("Pick your course");return}if(!p.level){toast("Pick your "+lvlWord(p.course));document.getElementById("lvlh")?.scrollIntoView({behavior:"smooth",block:"center"});return}}
+ if(id==="exam"&&!liveExams().some(e=>e.date>=today())){const d=document.getElementById("edate").value;if(!d){toast("Add the date of your exam");return}if(d<today()){toast("Choose a date from today on");return}
+  let scope="all",topics=[],name=ENAME[WZT];
+  if(WZT==="topic"){topics=[...document.querySelectorAll("[data-wzt]:checked")].map(c=>c.dataset.wzt);if(!topics.length){toast("Tick the topics in your test");document.getElementById("wzscope").scrollIntoView({behavior:"smooth",block:"start"});return}
+   scope="some";const ar=[...new Set(topics.map(k=>topicOf(k)?.area))];if(ar.length===1)name=ar[0]+" test"}
+  S.exams.push({id:uid(),name,type:WZT,date:d,scope,topics,updatedAt:now(),deletedAt:null})}
+ if(id==="time"&&!p.week.some(Boolean)){toast("Add some study time on at least one day");return}
+ S.wiz++;save();route()}
+/* ---------- Quick check: one multiple-choice question per topic. Answers set the rating, so the plan adapts. ---------- */
+const qFor=(c,name)=>QB[c+":"+name]||QB[name];
+const qOf=k=>{const t=topicOf(k);return t?qFor(S.profile.course,t.name):null};
+const egOf=k=>qOf(k)?.[0]||"";
+S.checks=S.checks||{};
+let QZ=null;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function rr(list){const by={};list.forEach(t=>(by[t.area]=by[t.area]||[]).push(t));const g=Object.values(by),out=[];for(let i=0;out.length<list.length;i++)for(const x of g)if(x[i])out.push(x[i]);return out}
+const upEx=()=>liveExams().filter(e=>e.date>=today());
+const topicTests=()=>upEx().filter(e=>e.scope!=="all"&&(e.topics||[]).length);
+/* Topics worth checking: everything if any upcoming exam covers the whole course, otherwise only the topics in upcoming topic tests */
+function poolSet(){const ex=upEx();if(!ex.length||ex.some(e=>e.scope==="all"))return null;return new Set(ex.flatMap(e=>e.topics||[]))}
+const inPool=(k,p=poolSet())=>!p||p.has(k);
+function keysFor(src){if(src.startsWith("area:")){const p=poolSet();return areasOf()[+src.slice(5)][1].filter(t=>inPool(t.key,p)).map(t=>t.key)}
+ if(src.startsWith("exam:")){const e=S.exams.find(x=>x.id===src.slice(5));return pickQuick(10,e&&e.scope!=="all"?new Set(e.topics):null)}
+ return pickQuick(10,poolSet())}
+function pickQuick(n,pool){const ts=T().filter(t=>!nt(t.key)&&qOf(t.key)&&(!pool||pool.has(t.key))),un=ts.filter(t=>!S.checks[t.key]);
+ const a=rr(shuffle(un.filter(t=>!conf(t.key)))),b=rr(shuffle(un.filter(t=>conf(t.key)))),c=ts.filter(t=>S.checks[t.key]).sort((x,y)=>S.checks[x.key].d.localeCompare(S.checks[y.key].d));
+ return[...a,...b,...c].slice(0,n).map(t=>t.key)}
+const ringSVG=(a,b,col="var(--mint)")=>{const f=b?Math.min(1,a/b):0;return`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--line)" stroke-width="4.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${(f*97.4).toFixed(1)} 97.4" transform="rotate(-90 18 18)"/></svg>`};
+function streak(){const s=new Set([...S.sessions.filter(x=>!x.deletedAt).map(x=>x.date),...Object.values(S.checks||{}).map(c=>c.d)]);let d=s.has(today())?today():addD(today(),-1),n=0;while(s.has(d)){n++;d=addD(d,-1)}return n}
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.createElement("div");c.className="confetti";c.setAttribute("aria-hidden","true");const col=["#2f4bff","#ffc83d","#ff6a4d","#12b886","#7c4dff"];
+ for(let i=0;i<44;i++){const x=document.createElement("i");x.style.cssText=`left:${Math.random()*100}%;background:${col[i%5]};animation-delay:${(Math.random()*.35).toFixed(2)}s;--x:${((Math.random()-.5)*160).toFixed(0)}px;--r:${(Math.random()*900).toFixed(0)}deg`;c.append(x)}document.body.append(c);setTimeout(()=>c.remove(),2600)}
+function celebrate(){const n=streak();toast(n>1?`Nice work! That's ${n} days in a row.`:"Nice work! Session logged.");confetti()}
+const ICK=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12.5l3 3 5-6"/></svg>`;
+const FLAME=`<svg viewBox="0 0 24 24" width="15" height="15" fill="#ffc83d" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>`;
+VIEW.check=function(){if(!S.profile)return"";if(!QZ)return checkMenu();if(QZ.done||QZ.i>=QZ.keys.length)return checkResults();return checkQ()};
+function checkMenu(){const pool=poolSet(),ts=T().filter(t=>inPool(t.key,pool)),done=ts.filter(t=>S.checks[t.key]).length,tt=topicTests();
+ return`<h1>Quick check</h1><p class="mute">One question for each topic, then you rate how well you understand it. Your answers and ratings tell the app what you already know, and your plan changes straight away. Nothing leaves this device.</p>
+ ${tt.map(e=>{const n=e.topics.filter(k=>topicOf(k)).length,c=e.topics.filter(k=>S.checks[k]).length;return`<div class="card qcta"><div class="qbig"><b>${Math.min(10,n)}</b><span>questions</span></div><div><h3>Get ready for ${esc(e.name)}</h3><p class="small">Only the ${n} topic${n>1?"s":""} in your test, ${fmt(e.date,{weekday:"long",day:"numeric",month:"short"})}. ${c} checked so far.</p><button class="pri" data-qstart="exam:${e.id}">Start</button></div></div>`}).join("")}
+ ${pool?"":`<div class="card qcta${tt.length?" alt":""}"><div class="qbig"><b>10</b><span>questions</span></div><div><h3>Quick 10</h3><p class="small">Questions from all over ${esc(SHORT[S.profile.course])}, starting with topics you haven't checked. About 5 minutes.</p><button class="pri" data-qstart="quick">Start</button></div></div>`}
+ <p class="small mute">${done} of ${ts.length} topics ${pool?"in your tests ":""}checked so far.</p>
+ <h2>Or check one topic area</h2>
+ <div class="card">${areasOf().map(([a,l0],i)=>{const l=l0.filter(t=>inPool(t.key,pool));if(!l.length)return"";const n=l.filter(t=>S.checks[t.key]).length;return`<div class="arow"><div class="ring sm">${ringSVG(n,l.length,"var(--brand)")}</div><div class="grow"><strong>${esc(a)}</strong><br><span class="small mute">${l.length} question${l.length>1?"s":""} · ${n} checked</span></div><button data-qstart="area:${i}">Check</button></div>`}).join("")}</div>
+ <details class="card"><summary>How your answers change the plan</summary><p class="small">After each question you rate how well you understand the whole topic, from 1 to 5. Your rating counts, and your answer keeps it honest:</p><ul class="small"><li><strong>Right answer:</strong> your rating is used (at least 2).</li><li><strong>Wrong answer:</strong> your rating, but no higher than 3.</li><li><strong>I don't know:</strong> your rating, but no higher than 2.</li><li><strong>Not taught yet:</strong> left out of your plan for now.</li></ul><p class="small">Skip the rating and the answer decides: right is 4, wrong is 2, don't know is 1. Lower ratings get more and longer sessions. You can change any rating in the Topics tab.</p></details>`}
+function checkQ(){const k=QZ.keys[QZ.i],t=topicOf(k),q=qOf(k);if(!QZ.opts)QZ.opts=shuffle([0,1,2,3]);const a=QZ.ans,ans=a!=null,ok=QZ.res.filter(x=>x.r===1).length,L="ABCD";
+ const cls=j=>!ans?"":QZ.opts[j]===0?" right":String(a)===String(j)?" wrong":" dim";
+ let fb="";if(ans){const r=QZ.res.at(-1).r;fb=r===1?`<div class="qfb good" role="status"><b>Correct!</b></div>`:r===0?`<div class="qfb bad" role="status"><b>Not quite.</b> The answer is ${esc(q[1])}.</div>`:r===-1?`<div class="qfb" role="status">No problem. The answer is ${esc(q[1])}.</div>`:`<div class="qfb" role="status">OK. It stays out of your plan until you rate it.</div>`;
+  if(r!==-2)fb+=`<div class="qself" id="qself"><h3>How well do you understand ${esc(t.name)}?</h3><p class="small mute">Think about the whole topic, not just this question. Your rating and your answer both count.</p>
+  <div class="lik" role="group" aria-label="How well you understand it">${[1,2,3,4,5].map(n=>`<button data-qself="${n}" style="--k:var(${LIK[n][1]});--kt:var(--t${n})" aria-label="${n}: ${LIK[n][0]}">${n}</button>`).join("")}</div><div class="likcap"><span>1 can't do it yet</span><span>5 could teach it</span></div>
+  <p style="text-align:center;margin:10px 0 0"><button class="link" data-qnext>Skip rating</button></p></div>`}
+ return`<div class="quiz"><div class="qtop"><button class="link" data-qquit>${QZ.res.length?"Finish":"Stop"}</button><span class="small mute">Question ${QZ.i+1} of ${QZ.keys.length}</span><span class="chip k-good">${ok} right</span></div>
+ <div class="bar qbar"><span style="width:${(QZ.i+(ans?1:0))/QZ.keys.length*100}%"></span></div>
+ <div class="card qcard"><div class="small mute">${esc(t.area)}</div><h2>${esc(t.name)}</h2><p class="qstem">${esc(q[0])}</p>
+ <div class="qopts">${QZ.opts.map((o,j)=>`<button class="qopt${cls(j)}" data-qa="${j}" ${ans?"disabled":""}><i>${L[j]}</i><span>${esc(q[o+1])}</span></button>`).join("")}</div>
+ ${ans?fb+(QZ.res.at(-1).r===-2?`<button class="pri big" data-qnext>${QZ.i+1<QZ.keys.length?"Next question":"See my results"}</button>`:""):`<div class="row qalt"><button data-qa="dk">I don't know</button><button data-qa="nt">Not taught yet</button></div>`}</div></div>`}
+function qAnswer(a){const k=QZ.keys[QZ.i],c=conf(k);const r=a==="dk"?-1:a==="nt"?-2:QZ.opts[+a]===0?1:0;
+ QZ.ans=a;QZ.res.push({k,r});rate(k,r===1?Math.max(c,4):r===0?(c===1?1:2):r===-1?1:-1);S.checks[k]={r,d:today()};save();
+ app.innerHTML=VIEW.check();(document.getElementById("qself")||document.querySelector("[data-qnext]"))?.scrollIntoView({behavior:"smooth",block:"nearest"})}
+/* Your own rating counts; the answer keeps it honest */
+const combine=(r,me)=>r===1?Math.max(me,2):r===0?Math.min(me,3):Math.min(me,2);
+function qSelf(n){const x=QZ.res.at(-1);if(!x||x.r===-2)return;x.me=n;rate(x.k,combine(x.r,n));S.checks[x.k]={...S.checks[x.k],me:n};save();QZ.i++;QZ.opts=null;QZ.ans=null;route();if(QZ.i>=QZ.keys.length)confetti()}
+function checkResults(){const R=QZ.res,ok=R.filter(x=>x.r===1).length,n=R.filter(x=>x.r>-2).length,f=n?ok/n:0;
+ const msg=!n?"Thanks!":f>=.8?"Brilliant!":f>=.5?"Good going!":"Good start!",lab={"1":"Right","0":"Wrong","-1":"Didn't know","-2":"Not taught yet"};
+ return`<div class="card qres"><div class="ring big">${ringSVG(ok,n||1)}<b>${ok}/${n}</b></div><h1>${msg}</h1><p>Your plan is updated using your answers and your own ratings. Tap Change if a rating doesn't look right.</p></div>
+ <div class="card">${R.map(x=>`<div class="arow"><span class="dot" style="--k:${swatch(x.k)}"></span><div class="grow"><strong>${esc(nameOf(x.k))}</strong><br><span class="small mute">${lab[x.r]}${x.me?" · you said "+x.me:""} · ${nt(x.k)?"not in your plan yet":"now rated: "+LIK[conf(x.k)][0]}</span></div><button class="link" data-qchg="${esc(x.k)}">Change</button></div>`).join("")}</div>
+ <div class="row">${QZ.src&&!QZ.src.startsWith("area:")?`<button class="pri" data-qstart="${esc(QZ.src)}">Check 10 more</button>`:""}<button data-qhome="plan">See my plan</button></div>`}
+function QCLICK(b,d){
+ if(d.pickc){const c=COURSES[d.pickc],lv=c.levels.length===1?c.levels[0]:"";if(!S.profile)S.profile={id:uid(),course:d.pickc,level:lv,week:[30,30,30,30,30,60,60],len:30,updatedAt:now()};else if(S.profile.course!==d.pickc){S.profile.course=d.pickc;S.profile.level=lv;S.profile.updatedAt=now()}
+  save();app.innerHTML=VIEW.start();document.getElementById("lvlh")?.scrollIntoView({behavior:"smooth",block:"center"});return true}
+ if(d.picklv){S.profile.level=d.picklv;S.profile.updatedAt=now();save();b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return true}
+ if(d.pickt){WZT=d.pickt;b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));const z=document.getElementById("wzscope");if(z)z.hidden=WZT!=="topic";const l=document.querySelector('label[for="edate"]');if(l)l.textContent="Date of the "+(WZT==="topic"?"test":"first paper");return true}
+ if(d.preset!==undefined){S.profile.week=[...PRESETS[+d.preset].w];S.profile.updatedAt=now();save();app.innerHTML=VIEW.start();return true}
+ if(b.id==="wfinish"){S.setupDone=true;S.wiz=0;save();location.hash="today";route();return true}
+ if(d.qstart!==undefined){if(d.fin){S.setupDone=true;S.wiz=0;save()}const v=d.qstart;const keys=keysFor(v).filter(k=>qOf(k));
+  if(!keys.length){toast("Nothing left to check here");return true}QZ={keys,src:v,i:0,res:[],opts:null,ans:null};if(location.hash==="#check")route();else location.hash="check";return true}
+ if(d.try){QZ={keys:[d.try],i:0,res:[],opts:null,ans:null};location.hash="check";return true}
+ if(d.qa!==undefined){if(QZ&&QZ.ans==null)qAnswer(d.qa);return true}
+ if(d.qchg){sheet(`<h2 style="margin-top:0">${esc(nameOf(d.qchg))}</h2><p class="small mute">${esc(egOf(d.qchg))}</p><p>How well do you understand this topic?</p>${likButtons("mv:"+d.qchg,conf(d.qchg))}<div class="row" style="margin-top:12px"><button data-close>Cancel</button></div>`);return true}
+ if(d.qself){qSelf(+d.qself);return true}
+ if(d.qnext!==undefined){QZ.i++;QZ.opts=null;QZ.ans=null;route();if(QZ.i>=QZ.keys.length)confetti();return true}
+ if(d.qquit!==undefined){if(QZ.res.length){QZ.done=true;route();confetti()}else{QZ=null;location.hash="today"}return true}
+ if(d.qhome){QZ=null;location.hash=d.qhome;return true}
+ return false}
+function moveSheet(k,from,mins){const tm=nextFree(from);sheet(`<h2 style="margin-top:0">${esc(nameOf(k))}</h2><p class="small mute">Planned for ${from===today()?"today":fmt(from)}, ${mins} min.</p>
+ <div class="row"><button class="pri" data-mvgo="${esc(k)}|${from}|${mins}|${tm}">Move to ${fmt(tm,{weekday:"long"})}</button></div>
+ <label for="mvd">Or choose a day</label><div class="row"><input type="date" id="mvd" min="${today()}" value="${addD(from,2)}"><button data-mvpick="${esc(k)}|${from}|${mins}">Move to this day</button></div>
+ <label>Or change how long this session is</label><div class="row lens">${[10,15,20,30,45,60].map(m=>`<button data-mvlen="${esc(k)}|${from}|${mins}|${m}" ${+mins===m?'aria-pressed="true" class="pri"':""}>${m} min</button>`).join("")}</div>
+ <div class="row" style="margin-top:10px"><button data-mvskip="${esc(k)}|${from}">Skip it: plan it another time</button></div>
+ <h3 style="margin-top:16px">Or change how confident you are</h3>${likButtons("mv:"+k,conf(k))}
+ <div class="row" style="margin-top:12px"><button data-close>Cancel</button></div>`)}
+function moveTo(k,from,mins,to){S.pins.forEach(x=>{if(x.topic===k&&x.date===from&&!x.deletedAt)x.deletedAt=now()});
+ S.skips.push({topic:k,date:from});if(to)S.pins.push({id:uid(),topic:k,date:to,mins:+mins,updatedAt:now(),deletedAt:null});save();close();
+ toast(to?"Moved to "+fmt(to)+".":"Skipped. It'll come back another day.");route()}
+function WIZCLICK(b,d){
+ if(b.id==="wnext"){wizNext();return true}
+ if(b.id==="wback"){S.wiz=Math.max(0,S.wiz-1);save();route();return true}
+ if(b.id==="rerun"){S.setupDone=false;S.wiz=0;save();location.hash="start";route();return true}
+ if(d.apply){const p=S.profile;p.week=d.apply==="plus15"?p.week.map(m=>m?Math.min(180,m+15):0):p.week.map((m,i)=>i>=5?Math.max(m,60):m);p.updatedAt=now();save();toast("Study time updated. Your plan is updated.");route();return true}
+ if(d.donemix){const[ks,m]=d.donemix.split("|"),keys=ks.split(",");
+  sheet(`<h2 style="margin-top:0">Nice work!</h2><p>How did each topic go? Change a rating only if it went better or worse than you expected.</p>${keys.map(k=>`<div class="topic"><div class="tname"><strong>${esc(nameOf(k))}</strong></div>${likButtons("mix:"+k,conf(k),true)}</div>`).join("")}<div class="row" style="margin-top:14px"><button class="pri" data-mixgo="${esc(d.donemix)}">Finished</button><button data-close>Cancel</button></div>`);return true}
+ if(d.mixgo){const[ks,m]=d.mixgo.split("|"),keys=ks.split(",");for(const k of keys){pendingMins=Math.round(+m/keys.length);logDone(k)}close();route();celebrate();return true}
+ if(d.mixskip){for(const k of d.mixskip.split(","))S.skips.push({topic:k,date:today()});save();toast("Skipped. These come back another day.");route();return true}
+ if(d.move){const[k,f,m]=d.move.split("|");moveSheet(k,f,m);return true}
+ if(d.mvgo){const[k,f,m,t]=d.mvgo.split("|");moveTo(k,f,m,t);return true}
+ if(d.mvpick){const[k,f,m]=d.mvpick.split("|"),t=document.getElementById("mvd").value;if(!t||t<today()){toast("Choose a day from today on");return true}if(t===f){close();return true}const bz=busyOn(t);if(bz&&!(bz.mins>0)){toast(fmt(t)+" is a day off ("+(bz.label||"no revision")+"). Choose another day.");return true}moveTo(k,f,m,t);return true}
+ if(d.mvlen){const[k,f,m,n]=d.mvlen.split("|");if(+n===+m){close();return true}moveTo(k,f,m,null);S.skips=S.skips.filter(x=>!(x.topic===k&&x.date===f));S.pins.push({id:uid(),topic:k,date:f,mins:+n,updatedAt:now(),deletedAt:null});save();toast("Session is now "+n+" min. The rest of your plan is adjusted.");route();return true}
+ if(d.mvskip){const[k,f]=d.mvskip.split("|");moveTo(k,f,0,null);return true}
+ return false}
+
+/* Study time saves as soon as it changes, and the plan follows */
+function timeSum(w){const pl=buildPlan();if(!pl.need&&!pl.avail)return"";if(w||S.setupDone===false)return`That gives you about <strong>${hrs(pl.avail)}</strong> of revision before your exam. ${pl.short?"It won't cover every topic in full yet. On the next screen, a quick check finds the topics you already know, so they need less time.":"That covers every topic."}`;return`With this time you have about <strong>${hrs(pl.avail)}</strong> before your last exam, and your topics need about <strong>${hrs(pl.need)}</strong>. ${pl.short?`${hrs(pl.short)} won't fit.`:"Everything fits."}`}
+document.addEventListener("change",ev=>{const x=ev.target;if(!S.profile||!(x.dataset.day!==undefined||x.id==="len"))return;
+ const w=[...document.querySelectorAll("[data-day]")].map(s=>+s.value);if(!w.some(Boolean)){toast("Add some study time on at least one day");return}
+ S.profile.week=w;S.profile.len=+document.getElementById("len").value;S.profile.updatedAt=now();save();
+ const el=document.getElementById("timesum");if(el)el.innerHTML=timeSum();toast("Saved. Your plan is updated.")});
+/* ---------- Events ---------- */
+document.addEventListener("click",ev=>{const j=ev.target.closest("[data-jump]");if(j){ev.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:"smooth",block:"start"});return}const b=ev.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.rate!==undefined){const v=+d.v;if(d.rate.startsWith("mix:")){rate(d.rate.slice(4),v);b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}if(d.rate.startsWith("mv:")){rate(d.rate.slice(3),v);close();toast("Rating changed. Your plan is updated.");route();return}
+  if(d.rate.startsWith("done:")){const k=d.rate.slice(5);rate(k,v);logDone(k);close();route();celebrate();return}
+  rate(d.rate,v);b.parentElement.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));return}
+ if(d.done){pendingMins=+d.mins||S.profile.len;doneSheet(d.done);return}
+ if(d.skip){logDone(d.skip);close();route();celebrate();return}
+ if(d.close!==undefined){close();return}
+ if(d.edit){examSheet(d.edit);return}
+ if(d.tip!==undefined){showTip(+d.tip);return}
+ if(d.pdf){const old=b.textContent;b.disabled=true;b.textContent="Making PDF…";
+  weekPDF(d.pdf).then(bl=>saveFile("revision-week-"+d.pdf+".pdf",bl)).then(r=>{if(r==="saved")toast("PDF ready");else if(r==="failed")toast("Couldn't save the PDF here")}).catch(()=>toast("The PDF maker needs internet the first time. Try again online.")).finally(()=>{b.disabled=false;b.textContent=old});return}
+ if(QCLICK(b,d))return;
+ if(CLICK(b,d))return;
+ if(WIZCLICK(b,d))return;
+ if(d.del){const e=(curCtx?.list||S.exams).find(x=>x.id===d.del);e.deletedAt=now();e.updatedAt=now();save();close();route();return}
+ if(d.note){const r=S.topics[d.note]||{};sheet(`<h2 style="margin-top:0">${esc(nameOf(d.note))}</h2><label for="nt">Your note</label><textarea id="nt" placeholder="Formulas to remember, questions for your teacher…">${esc(r.note||"")}</textarea><div class="row" style="margin-top:12px"><button class="pri" data-savenote="${esc(d.note)}">Save</button><button data-close>Cancel</button></div>`);return}
+ if(d.savenote){const t=S.topics[d.savenote]||(S.topics[d.savenote]={id:uid(),conf:0});t.note=document.getElementById("nt").value;t.updatedAt=now();save();close();route();return}
+ if(b.id==="bk"){const txt=JSON.stringify(S);navigator.clipboard?.writeText(txt).then(()=>toast("Backup copied. Paste it somewhere safe."),()=>sheet(`<p>Copy this text and keep it safe:</p><textarea readonly>${esc(txt)}</textarea><button data-close>Close</button>`));return}
+ if(b.id==="dl"){saveFile("revision-backup-"+today()+".json",new Blob([JSON.stringify(S)],{type:"application/json"})).then(r=>{if(r==="saved")toast("Backup saved");else if(r==="failed")toast("Downloads aren't allowed here. Use Copy backup.")});return}
+ if(b.id==="rs"){sheet(`<h2 style="margin-top:0">Restore</h2><label for="rt">Paste your backup</label><textarea id="rt"></textarea><div class="row" style="margin-top:12px"><button class="pri" id="rsgo">Restore</button><button data-close>Cancel</button></div>`);return}
+ if(b.id==="rsgo"){try{const o=JSON.parse(document.getElementById("rt").value);if(!o.version||!o.topics)throw 0;S=o;save();close();toast("Restored.");route()}catch(e){toast("That doesn't look like a backup.")}return}
+ if(b.id==="wipe"){sheet(`<h2 style="margin-top:0">Delete everything?</h2><p>Your ratings, exams and notes on this device will be gone.</p><div class="row"><button class="pri" id="wipego" style="background:var(--pen)">Delete</button><button data-close>Keep my data</button></div>`);return}
+ if(b.id==="wipego"){S=blank();save();close();location.hash="setup";route();return}
+});
+document.addEventListener("change",ev=>{if(ev.target.id==="course"){const c=COURSES[ev.target.value];document.getElementById("level").innerHTML=c?c.levels.map(l=>`<option>${esc(l)}</option>`).join(""):"";document.getElementById("boards").textContent=c?c.boards:""}});
+document.addEventListener("submit",ev=>{if(ev.target.id!=="setupf")return;ev.preventDefault();const course=document.getElementById("course").value;if(!course){toast("Choose your course");return}
+ const first=!S.profile;S.profile={id:S.profile?.id||uid(),course,level:document.getElementById("level").value,week:[...document.querySelectorAll("[data-day]")].map(s=>+s.value),len:+document.getElementById("len").value,updatedAt:now()};
+ if(!S.profile.week.some(Boolean)){toast("Add some study time on at least one day");S.profile=first?null:S.profile;return}
+ if(first&&pendingClass){applyClass(pendingClass);pendingClass=null;save();toast("You're in. Your teacher's exams are added.");location.hash="today";route();return}
+ save();toast("Saved");location.hash=first?"exams":"today";route();if(first)examSheet("new")});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape")close()});
+window.addEventListener("hashchange",route);
+route();
+/* Offline: on a real web address the app caches itself so it opens without internet */
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* Installable offline app when hosted on its own (ignored inside previews) */
+try{if("serviceWorker"in navigator&&location.protocol==="https:"&&!location.hostname.includes("claude"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
