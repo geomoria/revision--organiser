@@ -219,6 +219,9 @@ button.big{width:100%;min-height:56px;font-size:17px;margin-top:6px}
 .qopt2{display:flex;gap:14px;align-items:flex-start}.qopt2 h3{margin:0 0 4px}.qopt2 p{margin:0 0 10px}
 details.qopt2{display:block}details.qopt2>summary{list-style:none;cursor:pointer}details.qopt2>summary::-webkit-details-marker{display:none}
 details.qopt2>summary::after{content:"Choose";float:right;margin-top:-34px;font-weight:700;color:var(--brand)}details.qopt2[open]>summary::after{content:"Close"}
+.aboutic{width:38px;height:38px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 20px/1 Georgia,serif;flex:none}
+.abl{margin:0;padding-left:20px}.abl li{margin:0 0 8px}.abl li:last-child{margin:0}
+.refs h3{margin:16px 0 6px}.refs h3:first-child{margin-top:0}.refs ul{padding-left:18px;margin:0}.refs li{margin:0 0 8px}.refs li .mute{display:block}
 </style>
 </head>
 <body>
@@ -775,7 +778,7 @@ const app=document.getElementById("app"),tabs=document.getElementById("tabs"),la
 const ICON={tips:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',today:'<path d="M4 6h16v14H4zM4 10h16M9 3v5M15 3v5"/>',topics:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',exams:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h5"/>',plan:'<path d="M4 6h16M4 12h10M4 18h13"/>',setup:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
 const NAMES={today:"Today",topics:"Topics",plan:"Plan",tips:"Tips",exams:"Exams",setup:"Me"};
 function nav(v){tabs.hidden=!S.setupDone;tabs.innerHTML=Object.keys(NAMES).map(k=>`<a href="#${k}" ${k===v?'aria-current="page"':""}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${ICON[k]}</svg>${NAMES[k]}</a>`).join("")}
-function route(){S.checks=S.checks||{};let v=location.hash.slice(1);if(!S.setupDone&&v!=="teacher")v="start";else if(!NAMES[v]&&v!=="teacher"&&v!=="check")v="today";if(v!=="check"&&QZ&&(QZ.done||QZ.i>=QZ.keys.length))QZ=null;nav(v);app.innerHTML=VIEW[v]();window.scrollTo(0,0)}
+function route(){S.checks=S.checks||{};let v=location.hash.slice(1);if(!S.setupDone&&v!=="teacher")v="start";else if(!NAMES[v]&&v!=="teacher"&&v!=="check"&&v!=="about")v="today";if(v!=="check"&&QZ&&(QZ.done||QZ.i>=QZ.keys.length))QZ=null;nav(v);app.innerHTML=VIEW[v]();window.scrollTo(0,0)}
 const likButtons=(k,c,noNt)=>{const n0=!noNt&&nt(k);return`<div class="lik" role="group" aria-label="Confidence">${[1,2,3,4,5].map(n=>`<button data-rate="${esc(k)}" data-v="${n}" aria-pressed="${!n0&&c===n}" style="--k:var(${LIK[n][1]});--kt:var(--t${n})" title="${LIK[n][0]}">${n}</button>`).join("")}${noNt?"":`<button class="ntb" data-rate="${esc(k)}" data-v="-1" aria-pressed="${n0}" style="--k:var(--c0)">Not taught yet</button>`}</div><div class="likcap"><span>1 can't do it yet</span><span>5 could teach it</span></div>`};
 function mapHTML(list){const byA={};for(const t of list)(byA[t.area]=byA[t.area]||[]).push(t);
  return Object.entries(byA).map(([a,ts])=>`<div class="area-lbl">${esc(a)}</div><div class="map">${ts.map(t=>`<i style="background:${swatch(t.key)}" title="${esc(t.name)}: ${nt(t.key)?"Not taught yet":LIK[conf(t.key)][0]}"></i>`).join("")}</div>`).join("")}
@@ -823,7 +826,7 @@ plan(){const p=S.profile,pl=buildPlan();
  <p class="mute">Sources: <a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky et al. 2013</a>, <a href="https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf">Rohrer and Hartwig on spaced and mixed maths practice</a>.</p></div></details>
  ${weeksOf(pl).map(w=>`<div class="weekhead"><h2>${w.start<=today()?"This week":"Week of "+fmt(w.start,{day:"numeric",month:"short"})}</h2><span class="chip">${hrs(w.mins)} planned</span><button class="pri" data-pdf="${w.start}">Download PDF</button></div><div class="card">${w.days.map(planDay).join("")}</div>`).join("")}`},
 setup(){const p=S.profile||{course:pendingClass?.c||"",level:pendingClass?.l||"",week:[30,30,30,30,30,60,60],len:30};const first=!S.profile;
- return`<h1>${first?"Let's set up your revision":"Your course and study time"}</h1>${first?`<p class="mute">Three quick steps: your course, when you can study, then your exams. Everything stays on this device.</p>`:""}
+ return`${first?"":`<a href="#about" class="card" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span class="aboutic" aria-hidden="true">i</span><span><strong>About this app</strong><br><span class="small mute">How it works, privacy, references and feedback</span></span><span class="arr" aria-hidden="true" style="margin-left:auto;font-size:28px;color:var(--brand)">›</span></a>`}<h1>${first?"Let's set up your revision":"Your course and study time"}</h1>${first?`<p class="mute">Three quick steps: your course, when you can study, then your exams. Everything stays on this device.</p>`:""}
  <form id="setupf" class="card"><label for="course">Course</label><select id="course" required><option value="">Choose your course</option>${Object.entries(COURSES).map(([k,c])=>`<option value="${k}" ${p.course===k?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
  <p class="small mute" id="boards">${p.course?esc(COURSES[p.course].boards):""}</p>
  <label for="level">Tier or level</label><select id="level">${p.course?COURSES[p.course].levels.map(l=>`<option ${p.level===l?"selected":""}>${esc(l)}</option>`).join(""):""}</select>
@@ -926,7 +929,7 @@ VIEW.tips=function(){const L=S.profile?.len||30,brk=L>=45?10:5;
  <li><b>Use the marks as a clock:</b> roughly one minute for each mark. Don't get stuck. Move on and come back later.</li>
  <li><b>Never leave a blank.</b> Write down any formula or first step you know, because it can earn a method mark.</li>
  <li><b>Keep 5 to 10 minutes at the end</b> to check your answers, units and rounding.</li></ul>`)}
- <p class="small mute">Based on research into how people learn (<a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky et al. 2013</a>, <a href="https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf">Rohrer and Hartwig</a>), sleep advice for teenagers from the American Academy of Sleep Medicine, and a study on phones and attention (Ward et al. 2017).</p>${fbOn()?`<p class="small">Got a tip that works for you, or something to fix? <button class="link" data-fb>Send feedback</button></p>`:""}`};
+ <p class="small mute">Based on research into how people learn (<a href="https://www.psychologicalscience.org/journals/pspi/1529100612453266/">Dunlosky et al. 2013</a>, <a href="https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf">Rohrer and Hartwig</a>), sleep advice for teenagers from the American Academy of Sleep Medicine, and a study on phones and attention (Ward et al. 2017).</p><p class="small"><a href="#about">All references and how the app works</a>${fbOn()?` · <button class="link" data-fb style="padding:0;min-height:0">Send feedback</button>`:""}</p>`};
 
 /* ---------- Weeks and the weekly PDF ---------- */
 function weeksOf(pl){const out=[];for(const d of pl.days){const w=mon(d.date);let g=out.find(x=>x.start===w);if(!g)out.push(g={start:w,days:[],mins:0});g.days.push(d);g.mins+=d.items.reduce((a,i)=>a+i.mins,0)}return out}
@@ -1083,11 +1086,49 @@ document.addEventListener("change",ev=>{if(ev.target.id==="tcourse")document.get
 
 /* ---------- Guided set-up: one step per screen, in order. Everything can be changed later. ---------- */
 const areasOf=()=>{const o={};for(const t of T())(o[t.area]=o[t.area]||[]).push(t);return Object.entries(o)};
+/* ---------- About: what the app is, privacy, references, feedback ---------- */
+const REF=(t,u,n)=>`<li><a href="${u}" target="_blank" rel="noopener">${t}</a>${n?` <span class="mute">${n}</span>`:""}</li>`;
+VIEW.about=function(){return`<h1>About this app</h1>
+ <div class="card"><p>A free revision planner for secondary maths students taking GCSE, Cambridge IGCSE, A Level or IB. It turns your exam dates, your study time and how confident you feel into a day-by-day plan, and changes the plan as you go.</p>
+ <p class="small mute" style="margin-bottom:0">Made by a maths teacher. Version ${APPV}.</p>${fbOn()?`<p style="margin-bottom:0"><button class="pri" data-fb>Send feedback</button></p>`:""}</div>
+ <h2>How your plan is made</h2><div class="card"><ul class="small abl">
+ <li><strong>Your ratings.</strong> Topics you rate 1 or 2 get more and longer sessions; topics rated 4 or 5 get short check-ups. The quick check combines your answer with your own rating.</li>
+ <li><strong>Topic size.</strong> Bigger topics get more time than short ones (see "Topic sizes" below).</li>
+ <li><strong>Spacing.</strong> You come back to a topic after gaps of 2, 3, 5 and 7 days, shorter as the exam gets close.</li>
+ <li><strong>Mixing.</strong> Topics you're confident with come back together as mixed practice.</li>
+ <li><strong>Past papers</strong> about a week before and the day before each mock or final.</li></ul></div>
+ <h2>Your privacy</h2><div class="card"><ul class="small abl">
+ <li>There are no accounts. Your course, exams, ratings and notes stay on this device only.</li>
+ <li>Nothing is sent anywhere unless you choose to: sending your ratings to your teacher makes a code you copy yourself, and feedback opens your own email app.</li>
+ <li>The app loads its font from Google Fonts and, when you ask for a PDF, the PDF tool from cdnjs.</li>
+ <li>To move to a new phone, use Backup in the Me tab.</li></ul></div>
+ <h2>References</h2>
+ <div class="card refs"><h3>Research behind the plan and the tips</h3><ul class="small">
+ ${REF("Dunlosky et al. (2013). Improving students' learning with effective learning techniques.","https://www.psychologicalscience.org/journals/pspi/1529100612453266/","Testing yourself and spacing out practice work best; rereading and highlighting work least.")}
+ ${REF("Rohrer, Dedrick, Hartwig and Cheung (2020). A randomized controlled trial of interleaved mathematics practice. Journal of Educational Psychology.","https://ies.ed.gov/ncee/wwc/Study/88770","Mixed practice: 61% against 38% on a test a month later.")}
+ ${REF("Rohrer and Hartwig. Spaced and interleaved mathematics practice.","https://www.unh.edu/teaching-learning-resource-hub/sites/default/files/media/2023-06/itow-spaced-and-interleaved-mathematics-practice-rohrer-hartwig.pdf","A short guide for teachers.")}
+ ${REF("Paruthi et al. (2016). Recommended amount of sleep for paediatric populations. American Academy of Sleep Medicine.","https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308/","8 to 10 hours a night for 13 to 18 year olds.")}
+ ${REF("Ward, Duke, Gneezy and Bos (2017). Brain drain: the mere presence of one's own smartphone reduces available cognitive capacity.","https://journals.uchicago.edu/doi/10.1086/691462","Why the tips say to put your phone in another room.")}</ul>
+ <h3>Syllabuses</h3><ul class="small">
+ ${REF("GCSE mathematics: subject content (Department for Education)","https://www.gov.uk/government/publications/gcse-mathematics-subject-content-and-assessment-objectives","Shared by AQA, Edexcel and OCR.")}
+ ${REF("Cambridge IGCSE Mathematics 0580","https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-igcse-mathematics-0580/","Syllabus for exams 2025 to 2027.")}
+ ${REF("A level mathematics: subject content (Department for Education)","https://www.gov.uk/government/publications/gce-as-and-a-level-mathematics","Shared by AQA, Edexcel and OCR.")}
+ ${REF("IB Mathematics: analysis and approaches, subject guide","https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-analysis-and-approaches-guide-en.pdf","First assessment 2021.")}
+ ${REF("IB Mathematics: applications and interpretation, subject guide","https://ibo.org/globalassets/new-structure/university-admission/pdfs/dp-mathematics-applications-and-interpretation-guide-en.pdf","First assessment 2021.")}</ul>
+ <h3>Topic sizes</h3><ul class="small">
+ <li>IB: the teaching hours for each topic area in the IB subject guides above, shared across that area's topics.</li>
+ ${REF("GCSE: hours in the Pearson Edexcel GCSE (9–1) Mathematics two-year Higher scheme of work","https://qualifications.pearson.com/en/qualifications/edexcel-gcses/mathematics-2015/teaching-support/interactive-scheme-of-work.html","")}
+ <li>IGCSE and A Level: no official hours per topic are published, so sizes are a teacher's estimate.</li></ul>
+ <h3>Quick-check questions</h3><p class="small">Written for this app, one per topic. If you spot a mistake, please send feedback.</p>
+ <h3>Made with</h3><ul class="small">
+ ${REF("Plus Jakarta Sans font","https://fonts.google.com/specimen/Plus+Jakarta+Sans","SIL Open Font License.")}
+ ${REF("jsPDF","https://github.com/parallax/jsPDF","For the weekly PDF. MIT licence.")}</ul></div>
+ <p><button data-qhome="setup">Back</button></p>`};
 /* ---------- Feedback to the app's author ----------
    FEEDBACK = {gform:"https://docs.google.com/forms/d/e/<id>/formResponse", text:"entry.<n>", info:"entry.<n>"}
    or {mail:"address"}; null hides the feedback box. */
 const FEEDBACK={mail:"geomoria@gmail.com"};
-const APPV="1.3";
+const APPV="1.4";
 const FBK=["Something's not working","An idea","A question","I like it"];
 const fbOn=()=>!!FEEDBACK;
 const fbCard=()=>fbOn()?`<h2>Feedback</h2><div class="card"><p class="small mute">Something not working, an idea, or a question? It goes to the teacher who made this app${FEEDBACK.mail?" by email":""}.</p><button class="pri" data-fb>Send feedback</button></div>`:"";
