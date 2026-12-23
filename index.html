@@ -12,8 +12,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Revision">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>/* Plus Jakarta Sans (SIL Open Font License, fonts/OFL.txt), kept inside the app so it works offline and contacts no one */
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/pjs-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:500 800;font-display:swap;src:url(fonts/pjs-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 /* VOICE: upbeat, encouraging study companion for 14–18 year olds; plain words, never preachy.
    IDEA: a bright student planner app, the kind with stickers and coloured tabs, made calm enough to use every day.
@@ -935,7 +936,7 @@ VIEW.tips=function(){const L=S.profile?.len||30,brk=L>=45?10:5;
 function weeksOf(pl){const out=[];for(const d of pl.days){const w=mon(d.date);let g=out.find(x=>x.start===w);if(!g)out.push(g={start:w,days:[],mins:0});g.days.push(d);g.mins+=d.items.reduce((a,i)=>a+i.mins,0)}return out}
 const pdfSafe=t=>String(t).replace(/≠/g,"!=").replace(/∝/g,"prop. to ").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/[^\x20-\xFF]/g,"");
 let jsPDFp=null;
-function loadPDF(){return jsPDFp||(jsPDFp=new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf.jsPDF);const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=()=>res(window.jspdf.jsPDF);sc.onerror=()=>{jsPDFp=null;rej(new Error("load"))};document.head.append(sc)}))}
+function loadPDF(){return jsPDFp||(jsPDFp=new Promise((res,rej)=>{if(window.jspdf)return res(window.jspdf.jsPDF);const sc=document.createElement("script");sc.src="lib/jspdf.umd.min.js";sc.onload=()=>res(window.jspdf.jsPDF);sc.onerror=()=>{jsPDFp=null;rej(new Error("load"))};document.head.append(sc)}))}
 const HEX={1:"#a8202a",2:"#ee8b7f",3:"#bdbdbd",4:"#6aa2ec",5:"#1a4aa6",0:"#d9dce6"};
 const KHEX={learn:"#ff6a4d",practise:"#f2b400",exam:"#2f4bff",quiz:"#12b886",mixed:"#7c4dff",paper:"#141833"};
 async function weekPDF(start){
@@ -1100,8 +1101,9 @@ VIEW.about=function(){return`<h1>About this app</h1>
  <h2>Your privacy</h2><div class="card"><ul class="small abl">
  <li>There are no accounts. Your course, exams, ratings and notes stay on this device only.</li>
  <li>Nothing is sent anywhere unless you choose to: sending your ratings to your teacher makes a code you copy yourself, and feedback opens your own email app.</li>
- <li>The app loads its font from Google Fonts and, when you ask for a PDF, the PDF tool from cdnjs.</li>
- <li>To move to a new phone, use Backup in the Me tab.</li></ul></div>
+ <li>The app doesn't contact any other company or service. Its font and PDF tool are built in.</li>
+ <li>To move to a new phone, use Backup in the Me tab.</li></ul>
+ <p class="small" style="margin-bottom:0"><a href="privacy.html">Full privacy policy</a></p></div>
  <h2>References</h2>
  <div class="card refs"><h3>Research behind the plan and the tips</h3><ul class="small">
  ${REF("Dunlosky et al. (2013). Improving students' learning with effective learning techniques.","https://www.psychologicalscience.org/journals/pspi/1529100612453266/","Testing yourself and spacing out practice work best; rereading and highlighting work least.")}
@@ -1121,8 +1123,9 @@ VIEW.about=function(){return`<h1>About this app</h1>
  <li>IGCSE and A Level: no official hours per topic are published, so sizes are a teacher's estimate.</li></ul>
  <h3>Quick-check questions</h3><p class="small">Written for this app, one per topic. If you spot a mistake, please send feedback.</p>
  <h3>Made with</h3><ul class="small">
- ${REF("Plus Jakarta Sans font","https://fonts.google.com/specimen/Plus+Jakarta+Sans","SIL Open Font License.")}
- ${REF("jsPDF","https://github.com/parallax/jsPDF","For the weekly PDF. MIT licence.")}</ul></div>
+ ${REF("Plus Jakarta Sans font","https://github.com/tokotype/PlusJakartaSans","SIL Open Font License, included with the app.")}
+ ${REF("jsPDF","https://github.com/parallax/jsPDF","For the weekly PDF. MIT licence, included with the app.")}</ul>
+ <h3>Names and trademarks</h3><p class="small" style="margin-bottom:0">This app was developed independently. It is not endorsed by, connected with or approved by the International Baccalaureate Organization, Cambridge University Press &amp; Assessment, Pearson Edexcel, AQA or OCR. "International Baccalaureate", "IB" and "Diploma Programme" are trademarks of the International Baccalaureate Organization. "Cambridge IGCSE" is a trademark of Cambridge University Press &amp; Assessment. Other names belong to their owners and are used only to say which courses the app covers.</p></div>
  <p><button data-qhome="setup">Back</button></p>`};
 /* ---------- Feedback to the app's author ----------
    FEEDBACK = {gform:"https://docs.google.com/forms/d/e/<id>/formResponse", text:"entry.<n>", info:"entry.<n>"}
