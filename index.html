@@ -216,6 +216,9 @@ button.big{width:100%;min-height:56px;font-size:17px;margin-top:6px}
 .pick summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px solid var(--line)}
 .pick>label{padding-left:32px}
 .qcta.alt{background:#2f4bff}.qcta.alt button.pri{color:#1f35d9}
+.qopt2{display:flex;gap:14px;align-items:flex-start}.qopt2 h3{margin:0 0 4px}.qopt2 p{margin:0 0 10px}
+details.qopt2{display:block}details.qopt2>summary{list-style:none;cursor:pointer}details.qopt2>summary::-webkit-details-marker{display:none}
+details.qopt2>summary::after{content:"Choose";float:right;margin-top:-34px;font-weight:700;color:var(--brand)}details.qopt2[open]>summary::after{content:"Close"}
 </style>
 </head>
 <body>
@@ -1074,7 +1077,7 @@ function CLICK(b,d){
 document.addEventListener("change",ev=>{const x=ev.target;
  if(x.dataset.wza!==undefined){document.querySelectorAll(`[data-wzta="${CSS.escape(x.dataset.wza)}"]`).forEach(c=>c.checked=x.checked);x.indeterminate=false;wzCount(x.dataset.wza)}
  if(x.dataset.wzt!==undefined){const a=x.dataset.wzta,all=[...document.querySelectorAll(`[data-wzta="${CSS.escape(a)}"]`)],n=all.filter(c=>c.checked).length,box=document.querySelector(`[data-wza="${CSS.escape(a)}"]`);box.checked=n===all.length;box.indeterminate=n>0&&n<all.length;wzCount(a)}});
-function wzCount(a){const all=[...document.querySelectorAll(`[data-wzta="${CSS.escape(a)}"]`)],n=all.filter(c=>c.checked).length,el=document.querySelector(`[data-wzn="${CSS.escape(a)}"]`);if(el)el.textContent=n?`${n} of ${all.length}`:""}
+function wzCount(a){setTimeout(pickCount);const all=[...document.querySelectorAll(`[data-wzta="${CSS.escape(a)}"]`)],n=all.filter(c=>c.checked).length,el=document.querySelector(`[data-wzn="${CSS.escape(a)}"]`);if(el)el.textContent=n?`${n} of ${all.length}`:""}
 document.addEventListener("change",ev=>{if(ev.target.id==="tcourse")document.getElementById("tlevel").innerHTML=levelOpts(ev.target.value)});
 
 
@@ -1141,12 +1144,18 @@ const topicTests=()=>upEx().filter(e=>e.scope!=="all"&&(e.topics||[]).length);
 /* Topics worth checking: everything if any upcoming exam covers the whole course, otherwise only the topics in upcoming topic tests */
 function poolSet(){const ex=upEx();if(!ex.length||ex.some(e=>e.scope==="all"))return null;return new Set(ex.flatMap(e=>e.topics||[]))}
 const inPool=(k,p=poolSet())=>!p||p.has(k);
-function keysFor(src){if(src.startsWith("area:")){const p=poolSet();return areasOf()[+src.slice(5)][1].filter(t=>inPool(t.key,p)).map(t=>t.key)}
+function keysFor(src){if(src==="all")return everyTopic(poolSet());if(src==="pick")return[...document.querySelectorAll("[data-wzt]:checked")].map(c=>c.dataset.wzt);
+ if(src.startsWith("area:")){const p=poolSet();return areasOf()[+src.slice(5)][1].filter(t=>inPool(t.key,p)).map(t=>t.key)}
  if(src.startsWith("exam:")){const e=S.exams.find(x=>x.id===src.slice(5));return pickQuick(10,e&&e.scope!=="all"?new Set(e.topics):null)}
  return pickQuick(10,poolSet())}
-function pickQuick(n,pool){const ts=T().filter(t=>!nt(t.key)&&qOf(t.key)&&(!pool||pool.has(t.key))),un=ts.filter(t=>!S.checks[t.key]);
- const a=rr(shuffle(un.filter(t=>!conf(t.key)))),b=rr(shuffle(un.filter(t=>conf(t.key)))),c=ts.filter(t=>S.checks[t.key]).sort((x,y)=>S.checks[x.key].d.localeCompare(S.checks[y.key].d));
- return[...a,...b,...c].slice(0,n).map(t=>t.key)}
+function pickQuick(n,pool){const ts=T().filter(t=>!nt(t.key)&&qOf(t.key)&&(!pool||pool.has(t.key))),by={};for(const t of ts)(by[t.area]=by[t.area]||[]).push(t);
+ const rank=t=>S.checks[t.key]?2:conf(t.key)?1:0,old=(x,y)=>rank(x)===2?S.checks[x.key].d.localeCompare(S.checks[y.key].d):0;
+ const lists=shuffle(Object.values(by)).map(l=>shuffle(l).sort((x,y)=>rank(x)-rank(y)||old(x,y))),out=[];
+ for(let i=0;out.length<Math.min(n,ts.length);i++)for(const l of lists)if(l[i]&&out.length<n)out.push(l[i]);
+ return out.map(t=>t.key)}
+/* Every topic: unchecked first, in syllabus order; then the ones checked longest ago */
+function everyTopic(pool){const ts=T().filter(t=>!nt(t.key)&&qOf(t.key)&&(!pool||pool.has(t.key)));const un=ts.filter(t=>!S.checks[t.key]);
+ return(un.length?un:ts.sort((x,y)=>S.checks[x.key].d.localeCompare(S.checks[y.key].d))).map(t=>t.key)}
 const ringSVG=(a,b,col="var(--mint)")=>{const f=b?Math.min(1,a/b):0;return`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5" fill="none" stroke="var(--line)" stroke-width="4.5"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${(f*97.4).toFixed(1)} 97.4" transform="rotate(-90 18 18)"/></svg>`};
 function streak(){const s=new Set([...S.sessions.filter(x=>!x.deletedAt).map(x=>x.date),...Object.values(S.checks||{}).map(c=>c.d)]);let d=s.has(today())?today():addD(today(),-1),n=0;while(s.has(d)){n++;d=addD(d,-1)}return n}
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const c=document.createElement("div");c.className="confetti";c.setAttribute("aria-hidden","true");const col=["#2f4bff","#ffc83d","#ff6a4d","#12b886","#7c4dff"];
@@ -1155,14 +1164,22 @@ function celebrate(){const n=streak();toast(n>1?`Nice work! That's ${n} days in 
 const ICK=`<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12.5l3 3 5-6"/></svg>`;
 const FLAME=`<svg viewBox="0 0 24 24" width="15" height="15" fill="#ffc83d" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z"/></svg>`;
 VIEW.check=function(){if(!S.profile)return"";if(!QZ)return checkMenu();if(QZ.done||QZ.i>=QZ.keys.length)return checkResults();return checkQ()};
-function checkMenu(){const pool=poolSet(),ts=T().filter(t=>inPool(t.key,pool)),done=ts.filter(t=>S.checks[t.key]).length,tt=topicTests();
- return`<h1>Quick check</h1><p class="mute">One question for each topic, then you rate how well you understand it. Your answers and ratings tell the app what you already know, and your plan changes straight away. Nothing leaves this device.</p>
+function checkMenu(){const pool=poolSet(),ts=T().filter(t=>inPool(t.key,pool)),done=ts.filter(t=>S.checks[t.key]).length,tt=topicTests(),ar=areasOf().map(([a,l])=>[a,l.filter(t=>inPool(t.key,pool))]).filter(x=>x[1].length);
+ const live=ts.filter(t=>!nt(t.key)),left=live.filter(t=>!S.checks[t.key]).length,hard=ts.filter(t=>conf(t.key)&&conf(t.key)<=2).length;
+ return`<h1>Quick check</h1><p class="mute">Answer a question on a topic, then rate how well you understand it. Your answers and ratings tell the app what you already know, and your plan changes straight away. Nothing leaves this device.</p>
  ${tt.map(e=>{const n=e.topics.filter(k=>topicOf(k)).length,c=e.topics.filter(k=>S.checks[k]).length;return`<div class="card qcta"><div class="qbig"><b>${Math.min(10,n)}</b><span>questions</span></div><div><h3>Get ready for ${esc(e.name)}</h3><p class="small">Only the ${n} topic${n>1?"s":""} in your test, ${fmt(e.date,{weekday:"long",day:"numeric",month:"short"})}. ${c} checked so far.</p><button class="pri" data-qstart="exam:${e.id}">Start</button></div></div>`}).join("")}
- ${pool?"":`<div class="card qcta${tt.length?" alt":""}"><div class="qbig"><b>10</b><span>questions</span></div><div><h3>Quick 10</h3><p class="small">Questions from all over ${esc(SHORT[S.profile.course])}, starting with topics you haven't checked. About 5 minutes.</p><button class="pri" data-qstart="quick">Start</button></div></div>`}
- <p class="small mute">${done} of ${ts.length} topics ${pool?"in your tests ":""}checked so far.</p>
+ <h2>${tt.length?"Or choose":"Choose"} how to check</h2>
+ ${pool?"":`<div class="card qcta${tt.length?" alt":""}"><div class="qbig"><b>10</b><span>questions</span></div><div><h3>A quick mix</h3><p class="small">10 questions spread evenly over all ${ar.length} topic areas, starting with topics you haven't checked. About 5 minutes.</p><button class="pri" data-qstart="quick">Start the mix</button></div></div>`}
+ <div class="card qopt2"><div class="ring">${ringSVG(live.length-left,live.length,"var(--brand)")}<span>${live.length-left}<small>of ${live.length}</small></span></div><div class="grow"><h3>Every topic</h3><p class="small mute">One question on each of your ${live.length} topics${pool?" in your tests":""}, area by area. Stop whenever you like: next time you carry on from where you stopped.</p><button data-qstart="all">${left===live.length?"Start":left?`Carry on (${left} left)`:"Check them all again"}</button></div></div>
+ <details class="card qopt2" id="pickbox"><summary><div><h3 style="margin:0">Topics I find hard</h3><span class="small mute">Pick the topics you want to be tested on.</span></div></summary>
+ ${hard?`<p><button class="link" data-pickhard style="padding-left:0">Tick the ${hard} topic${hard>1?"s":""} I rated 1 or 2</button></p>`:""}
+ ${ar.map(([a,l])=>`<details class="pick"><summary><label class="chk"><input type="checkbox" data-wza="${esc(a)}"> ${esc(a)}</label><span class="small mute" data-wzn="${esc(a)}"></span></summary>${l.map(t=>`<label class="chk small"><input type="checkbox" data-wzt="${esc(t.key)}" data-wzta="${esc(a)}"> ${esc(t.name)}${conf(t.key)?` <span class="dot" style="--k:${swatch(t.key)};width:10px;height:10px"></span>`:""}</label>`).join("")}</details>`).join("")}
+ <p style="margin-bottom:0"><button class="pri" id="pickgo" data-qstart="pick" disabled>Tick some topics first</button></p></details>
  <h2>Or check one topic area</h2>
  <div class="card">${areasOf().map(([a,l0],i)=>{const l=l0.filter(t=>inPool(t.key,pool));if(!l.length)return"";const n=l.filter(t=>S.checks[t.key]).length;return`<div class="arow"><div class="ring sm">${ringSVG(n,l.length,"var(--brand)")}</div><div class="grow"><strong>${esc(a)}</strong><br><span class="small mute">${l.length} question${l.length>1?"s":""} · ${n} checked</span></div><button data-qstart="area:${i}">Check</button></div>`}).join("")}</div>
+ <p class="small mute">${done} of ${ts.length} topics ${pool?"in your tests ":""}checked so far.</p>
  <details class="card"><summary>How your answers change the plan</summary><p class="small">After each question you rate how well you understand the whole topic, from 1 to 5. Your rating counts, and your answer keeps it honest:</p><ul class="small"><li><strong>Right answer:</strong> your rating is used (at least 2).</li><li><strong>Wrong answer:</strong> your rating, but no higher than 3.</li><li><strong>I don't know:</strong> your rating, but no higher than 2.</li><li><strong>Not taught yet:</strong> left out of your plan for now.</li></ul><p class="small">Skip the rating and the answer decides: right is 4, wrong is 2, don't know is 1. Lower ratings get more and longer sessions. You can change any rating in the Topics tab.</p></details>`}
+function pickCount(){const b=document.getElementById("pickgo");if(!b)return;const n=document.querySelectorAll("[data-wzt]:checked").length;b.disabled=!n;b.textContent=n?`Start (${n} question${n>1?"s":""})`:"Tick some topics first"}
 function checkQ(){const k=QZ.keys[QZ.i],t=topicOf(k),q=qOf(k);if(!QZ.opts)QZ.opts=shuffle([0,1,2,3]);const a=QZ.ans,ans=a!=null,ok=QZ.res.filter(x=>x.r===1).length,L="ABCD";
  const cls=j=>!ans?"":QZ.opts[j]===0?" right":String(a)===String(j)?" wrong":" dim";
  let fb="";if(ans){const r=QZ.res.at(-1).r;fb=r===1?`<div class="qfb good" role="status"><b>Correct!</b></div>`:r===0?`<div class="qfb bad" role="status"><b>Not quite.</b> The answer is ${esc(q[1])}.</div>`:r===-1?`<div class="qfb" role="status">No problem. The answer is ${esc(q[1])}.</div>`:`<div class="qfb" role="status">OK. It stays out of your plan until you rate it.</div>`;
@@ -1184,7 +1201,7 @@ function checkResults(){const R=QZ.res,ok=R.filter(x=>x.r===1).length,n=R.filter
  const msg=!n?"Thanks!":f>=.8?"Brilliant!":f>=.5?"Good going!":"Good start!",lab={"1":"Right","0":"Wrong","-1":"Didn't know","-2":"Not taught yet"};
  return`<div class="card qres"><div class="ring big">${ringSVG(ok,n||1)}<b>${ok}/${n}</b></div><h1>${msg}</h1><p>Your plan is updated using your answers and your own ratings. Tap Change if a rating doesn't look right.</p></div>
  <div class="card">${R.map(x=>`<div class="arow"><span class="dot" style="--k:${swatch(x.k)}"></span><div class="grow"><strong>${esc(nameOf(x.k))}</strong><br><span class="small mute">${lab[x.r]}${x.me?" · you said "+x.me:""} · ${nt(x.k)?"not in your plan yet":"now rated: "+LIK[conf(x.k)][0]}</span></div><button class="link" data-qchg="${esc(x.k)}">Change</button></div>`).join("")}</div>
- <div class="row">${QZ.src&&!QZ.src.startsWith("area:")?`<button class="pri" data-qstart="${esc(QZ.src)}">Check 10 more</button>`:""}<button data-qhome="plan">See my plan</button></div>`}
+ <div class="row">${QZ.src==="all"&&everyTopic(poolSet()).some(k=>!S.checks[k])?`<button class="pri" data-qstart="all">Carry on with every topic</button>`:QZ.src&&(QZ.src==="quick"||QZ.src.startsWith("exam:"))?`<button class="pri" data-qstart="${esc(QZ.src)}">Check 10 more</button>`:""}<button data-qhome="plan">See my plan</button><button data-qhome="check">Other ways to check</button></div>`}
 function QCLICK(b,d){
  if(d.pickc){const c=COURSES[d.pickc],lv=c.levels.length===1?c.levels[0]:"";if(!S.profile)S.profile={id:uid(),course:d.pickc,level:lv,week:[30,30,30,30,30,60,60],len:30,updatedAt:now()};else if(S.profile.course!==d.pickc){S.profile.course=d.pickc;S.profile.level=lv;S.profile.updatedAt=now()}
   save();app.innerHTML=VIEW.start();document.getElementById("lvlh")?.scrollIntoView({behavior:"smooth",block:"center"});return true}
@@ -1197,10 +1214,12 @@ function QCLICK(b,d){
  if(d.try){QZ={keys:[d.try],i:0,res:[],opts:null,ans:null};location.hash="check";return true}
  if(d.qa!==undefined){if(QZ&&QZ.ans==null)qAnswer(d.qa);return true}
  if(d.qchg){sheet(`<h2 style="margin-top:0">${esc(nameOf(d.qchg))}</h2><p class="small mute">${esc(egOf(d.qchg))}</p><p>How well do you understand this topic?</p>${likButtons("mv:"+d.qchg,conf(d.qchg))}<div class="row" style="margin-top:12px"><button data-close>Cancel</button></div>`);return true}
+ if(d.pickhard!==undefined){const box=document.getElementById("pickbox");box.querySelectorAll("[data-wzt]").forEach(c=>{const on=conf(c.dataset.wzt)>0&&conf(c.dataset.wzt)<=2;c.checked=on;if(on)c.closest("details.pick").open=true});
+  box.querySelectorAll("[data-wza]").forEach(x=>{const a=x.dataset.wza,all=[...box.querySelectorAll(`[data-wzta="${CSS.escape(a)}"]`)],n=all.filter(c=>c.checked).length;x.checked=n===all.length;x.indeterminate=n>0&&n<all.length;wzCount(a)});pickCount();return true}
  if(d.qself){qSelf(+d.qself);return true}
  if(d.qnext!==undefined){QZ.i++;QZ.opts=null;QZ.ans=null;route();if(QZ.i>=QZ.keys.length)confetti();return true}
  if(d.qquit!==undefined){if(QZ.res.length){QZ.done=true;route();confetti()}else{QZ=null;location.hash="today"}return true}
- if(d.qhome){QZ=null;location.hash=d.qhome;return true}
+ if(d.qhome){QZ=null;if(location.hash==="#"+d.qhome)route();else location.hash=d.qhome;return true}
  return false}
 function moveSheet(k,from,mins){const tm=nextFree(from);sheet(`<h2 style="margin-top:0">${esc(nameOf(k))}</h2><p class="small mute">Planned for ${from===today()?"today":fmt(from)}, ${mins} min.</p>
  <div class="row"><button class="pri" data-mvgo="${esc(k)}|${from}|${mins}|${tm}">Move to ${fmt(tm,{weekday:"long"})}</button></div>
